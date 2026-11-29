@@ -291,13 +291,13 @@ importers:
         version: 5.3.0
       '@humanspeak/docs-kit':
         specifier: github:humanspeak/docs-kit#2026.10.1
-        version: https://codeload.github.com/humanspeak/docs-kit/tar.gz/1432451ec0b28c887bb00dc120a8c290bd6efabd(@humanspeak/svelte-markdown@1.9.5(shiki@4.4.3)(svelte@5.57.1(@typescript-eslint/types@8.70.1)))(@humanspeak/svelte-motion@1.4.4(svelte@5.57.1(@typescript-eslint/types@8.70.1)))(@internationalized/date@3.12.4)(@lucide/svelte@1.48.0(svelte@5.57.1(@typescript-eslint/types@8.70.1)))(@sveltejs/kit@3.1.0(@sveltejs/vite-plugin-svelte@7.3.1(svelte@5.57.1(@typescript-eslint/types@8.70.1))(vite@8.3.1(@types/node@26.6.3)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)))(svelte@5.57.1(@typescript-eslint/types@8.70.1))(typescript@6.0.3)(vite@8.3.1(@types/node@26.6.3)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)))(mode-watcher@1.1.0(svelte@5.57.1(@typescript-eslint/types@8.70.1)))(shiki@4.4.3)(svelte@5.57.1(@typescript-eslint/types@8.70.1))(zod@4.6.5)
+        version: https://codeload.github.com/humanspeak/docs-kit/tar.gz/1432451ec0b28c887bb00dc120a8c290bd6efabd(@humanspeak/svelte-markdown@2.3.0(@humanspeak/svelte-motion@1.4.4(svelte@5.57.1(@typescript-eslint/types@8.70.1)))(shiki@4.4.3)(svelte@5.57.1(@typescript-eslint/types@8.70.1)))(@humanspeak/svelte-motion@1.4.4(svelte@5.57.1(@typescript-eslint/types@8.70.1)))(@internationalized/date@3.12.4)(@lucide/svelte@1.48.0(svelte@5.57.1(@typescript-eslint/types@8.70.1)))(@sveltejs/kit@3.1.0(@sveltejs/vite-plugin-svelte@7.3.1(svelte@5.57.1(@typescript-eslint/types@8.70.1))(vite@8.3.1(@types/node@26.6.3)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)))(svelte@5.57.1(@typescript-eslint/types@8.70.1))(typescript@6.0.3)(vite@8.3.1(@types/node@26.6.3)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)))(mode-watcher@1.1.0(svelte@5.57.1(@typescript-eslint/types@8.70.1)))(shiki@4.4.3)(svelte@5.57.1(@typescript-eslint/types@8.70.1))(zod@4.6.5)
       '@humanspeak/svelte-headless-table':
         specifier: workspace:*
         version: link:..
       '@humanspeak/svelte-markdown':
-        specifier: ^1.9.5
-        version: 1.9.5(shiki@4.4.3)(svelte@5.57.1(@typescript-eslint/types@8.70.1))
+        specifier: ^2.3.0
+        version: 2.3.0(@humanspeak/svelte-motion@1.4.4(svelte@5.57.1(@typescript-eslint/types@8.70.1)))(shiki@4.4.3)(svelte@5.57.1(@typescript-eslint/types@8.70.1))
       '@humanspeak/svelte-motion':
         specifier: ^1.4.4
         version: 1.4.4(svelte@5.57.1(@typescript-eslint/types@8.70.1))
@@ -1055,21 +1055,27 @@ packages:
     resolution: {integrity: sha512-im7GIIpgjdD6Fx68xCeiXw3XiDv30/WMRAaodMm+ep0ptYfEUd0cdNeTAylHGIRTJIeByKFHdTmPjAktyDM/JQ==}
     engines: {node: '>=20.19.0'}
 
-  '@humanspeak/svelte-markdown@1.9.5':
-    resolution: {integrity: sha512-RqWrhE+tkqE1i7JQWpgTIzciSWbhAYSyfeCahh+doxOKzm9kkPXxtr+Vb6PEmZWktXXtBIgE7KAUZuso8hFs0A==}
+  '@humanspeak/svelte-markdown@2.3.0':
+    resolution: {integrity: sha512-ARaqlaEhoNCMo2IRp0w3yGCaj/RbFSVXy6NVI0EtTPUA59GH8mNP+dEWRBl5TZs9+u735AqUR31M/ETd+Z5Tog==}
     engines: {node: '>=22'}
     peerDependencies:
+      '@humanspeak/svelte-motion': ^2.0.1-0
       '@tanstack/highlight': '>=0.1.0'
       katex: '>=0.16.0'
       mermaid: '>=10.0.0'
+      pele: '>=1.10.1'
       shiki: '>=4.0.0'
       svelte: ^5.0.0
     peerDependenciesMeta:
+      '@humanspeak/svelte-motion':
+        optional: true
       '@tanstack/highlight':
         optional: true
       katex:
         optional: true
       mermaid:
+        optional: true
+      pele:
         optional: true
       shiki:
         optional: true
@@ -4822,7 +4828,7 @@ snapshots:
 
   '@humanfs/types@0.15.0': {}
 
-  '@humanspeak/docs-kit@https://codeload.github.com/humanspeak/docs-kit/tar.gz/1432451ec0b28c887bb00dc120a8c290bd6efabd(@humanspeak/svelte-markdown@1.9.5(shiki@4.4.3)(svelte@5.57.1(@typescript-eslint/types@8.70.1)))(@humanspeak/svelte-motion@1.4.4(svelte@5.57.1(@typescript-eslint/types@8.70.1)))(@internationalized/date@3.12.4)(@lucide/svelte@1.48.0(svelte@5.57.1(@typescript-eslint/types@8.70.1)))(@sveltejs/kit@3.1.0(@sveltejs/vite-plugin-svelte@7.3.1(svelte@5.57.1(@typescript-eslint/types@8.70.1))(vite@8.3.1(@types/node@26.6.3)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)))(svelte@5.57.1(@typescript-eslint/types@8.70.1))(typescript@6.0.3)(vite@8.3.1(@types/node@26.6.3)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)))(mode-watcher@1.1.0(svelte@5.57.1(@typescript-eslint/types@8.70.1)))(shiki@4.4.3)(svelte@5.57.1(@typescript-eslint/types@8.70.1))(zod@4.6.5)':
+  '@humanspeak/docs-kit@https://codeload.github.com/humanspeak/docs-kit/tar.gz/1432451ec0b28c887bb00dc120a8c290bd6efabd(@humanspeak/svelte-markdown@2.3.0(@humanspeak/svelte-motion@1.4.4(svelte@5.57.1(@typescript-eslint/types@8.70.1)))(shiki@4.4.3)(svelte@5.57.1(@typescript-eslint/types@8.70.1)))(@humanspeak/svelte-motion@1.4.4(svelte@5.57.1(@typescript-eslint/types@8.70.1)))(@internationalized/date@3.12.4)(@lucide/svelte@1.48.0(svelte@5.57.1(@typescript-eslint/types@8.70.1)))(@sveltejs/kit@3.1.0(@sveltejs/vite-plugin-svelte@7.3.1(svelte@5.57.1(@typescript-eslint/types@8.70.1))(vite@8.3.1(@types/node@26.6.3)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)))(svelte@5.57.1(@typescript-eslint/types@8.70.1))(typescript@6.0.3)(vite@8.3.1(@types/node@26.6.3)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)))(mode-watcher@1.1.0(svelte@5.57.1(@typescript-eslint/types@8.70.1)))(shiki@4.4.3)(svelte@5.57.1(@typescript-eslint/types@8.70.1))(zod@4.6.5)':
     dependencies:
       '@humanspeak/svelte-motion': 1.4.4(svelte@5.57.1(@typescript-eslint/types@8.70.1))
       '@humanspeak/svelte-satori-fix': 0.0.6(svelte@5.57.1(@typescript-eslint/types@8.70.1))
@@ -4839,7 +4845,7 @@ snapshots:
       svelte: 5.57.1(@typescript-eslint/types@8.70.1)
       tailwind-merge: 3.7.0
     optionalDependencies:
-      '@humanspeak/svelte-markdown': 1.9.5(shiki@4.4.3)(svelte@5.57.1(@typescript-eslint/types@8.70.1))
+      '@humanspeak/svelte-markdown': 2.3.0(@humanspeak/svelte-motion@1.4.4(svelte@5.57.1(@typescript-eslint/types@8.70.1)))(shiki@4.4.3)(svelte@5.57.1(@typescript-eslint/types@8.70.1))
       shiki: 4.4.3
     transitivePeerDependencies:
       - '@internationalized/date'
@@ -4847,7 +4853,7 @@ snapshots:
 
   '@humanspeak/memory-cache@1.2.0': {}
 
-  '@humanspeak/svelte-markdown@1.9.5(shiki@4.4.3)(svelte@5.57.1(@typescript-eslint/types@8.70.1))':
+  '@humanspeak/svelte-markdown@2.3.0(@humanspeak/svelte-motion@1.4.4(svelte@5.57.1(@typescript-eslint/types@8.70.1)))(shiki@4.4.3)(svelte@5.57.1(@typescript-eslint/types@8.70.1))':
     dependencies:
       '@humanspeak/memory-cache': 1.2.0
       github-slugger: 2.0.0
@@ -4855,6 +4861,7 @@ snapshots:
       marked: 18.0.14
       svelte: 5.57.1(@typescript-eslint/types@8.70.1)
     optionalDependencies:
+      '@humanspeak/svelte-motion': 1.4.4(svelte@5.57.1(@typescript-eslint/types@8.70.1))
       shiki: 4.4.3
 
   '@humanspeak/svelte-motion@1.4.4(svelte@5.57.1(@typescript-eslint/types@8.70.1))':
