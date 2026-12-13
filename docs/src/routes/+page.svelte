@@ -33,9 +33,9 @@
 
     const seoContext = getSeoContext()
     if (seoContext) {
-        seoContext.title = 'Svelte 5 Data Tables — Headless, Type-Safe, 15 Plugins'
+        seoContext.title = 'Svelte 5 Headless Table & Data Table — svelte-headless-table'
         seoContext.description =
-            'Build fully custom Svelte 5 data tables — sorting, filtering, pagination, selection, virtual scroll — with 15 composable plugins. You own the markup. MIT.'
+            'Maintained Svelte 5 successor to svelte-headless-table (0.17/0.18). Sorting, filtering, pagination, grouping, and virtual scroll plugins — TypeScript, MIT.'
         seoContext.ogTitle = 'Svelte Headless Table'
         seoContext.ogTagline = 'Headless tables for Svelte 5.'
         seoContext.ogFeatures = ['Svelte 5 Runes', 'Headless', 'Plugin Composition', 'TypeScript']
