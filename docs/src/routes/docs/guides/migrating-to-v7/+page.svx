@@ -45,7 +45,7 @@ Upgrade this project from @humanspeak/svelte-headless-table 6.x to 7.
    anything you could not convert with the file and line.
 ```
 
-If your assistant cannot fetch URLs, paste the contents of <a href="https://table.svelte.page/docs/guides/migrating-to-v7.md">migrating-to-v7.md</a> after the prompt, or give it <a href="https://table.svelte.page/llms-full.txt">llms-full.txt</a>, which is the whole documentation in one file.
+If your assistant cannot fetch URLs, paste the contents of <a href="/docs/guides/migrating-to-v7.md">migrating-to-v7.md</a> after the prompt, or give it <a href="/llms-full.txt">llms-full.txt</a>, which is the whole documentation in one file.
 
 ## What v7 is
 
@@ -61,7 +61,7 @@ The rewrite is also faster. Median of three 30-iteration runs per version on the
 
 ## Before you start
 
-- **Be on 6.4 or later, with templates on `current.*`.** 6.4 added `current` next to the stores, so you can move templates first while everything still runs on 6.x. If your templates still use `<Subscribe>`, `$headerRows` or `cell.attrs()`, follow <a href="/docs/guides/moving-to-current">Moving to current.*</a> first: that part of the migration is the same on both versions.
+- **Be on 6.4 or later, with templates on `current.*`.** 6.4 added `current` next to the stores, so you can move templates first while everything still runs on 6.x. If your templates still use `<Subscribe>`, `$headerRows` or `cell.attrs()`, follow <a href="/docs/guides/moving-to-current">Moving to current.*</a> first: that part of the migration is the same on both versions. Still on the original `svelte-headless-table` 0.17.x / 0.18.x? Start with <a href="/docs/guides/migrating-from-svelte-headless-table">Migrating from 0.17.x</a>.
 - **Svelte `^5.30`** is the minimum peer version.
 - Code that runs `createTable` or reads plugin state in `.ts` files needs rune support there: rename them to `.svelte.ts` if they create `$state`.
 

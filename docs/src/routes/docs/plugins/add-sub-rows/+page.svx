@@ -20,7 +20,7 @@ sidebar_title: addSubRows
 
 # addSubRows
 
-`addSubRows` defines the data for deriving the sub-rows of a row. Often used with `addExpandedRows` to visualize sub-rows.
+`addSubRows` defines the data for deriving the sub-rows of a row. Often used with [addExpandedRows](/docs/plugins/add-expanded-rows) to visualize sub-rows.
 
 The id of a sub-row is in the format `{parentId}>{id}`. Nested sub-rows concatenate parent ids to the top-level row id.
 
@@ -70,8 +70,16 @@ const columns = table.createColumns([
 
 ## Plugin interactions
 
-- addSortBy: before => all sub-rows sorted within groups; after => only top-level sorted.
-- addColumnFilters: before => sub-rows are searched; after => only top-level rows searched.
-- addTableFilter: similarly affects whether sub-rows are searched.
+- [addSortBy](/docs/plugins/add-sort-by): before => all sub-rows sorted within groups; after => only top-level sorted.
+- [addColumnFilters](/docs/plugins/add-column-filters): before => sub-rows are searched; after => only top-level rows searched.
+- [addTableFilter](/docs/plugins/add-table-filter): similarly affects whether sub-rows are searched.
+
+## See also
+
+- [addExpandedRows](/docs/plugins/add-expanded-rows) — expand and collapse hierarchical sub-rows
+- [addGroupBy](/docs/plugins/add-group-by) — create sub-rows dynamically by grouping column values
+- [addFlatten](/docs/plugins/add-flatten) — surface nested sub-rows up to the top level
+- [BodyRow](/docs/api/body-row) — reference for `row.depth`, `row.parentRow`, and `row.subRows`
+- [Kitchen Sink example](/examples/kitchen-sink) — see nested rows composed with sorting and filtering
 
 

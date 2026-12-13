@@ -46,6 +46,14 @@ const column = table.createColumns(...);
 const columns = table.createColumns([...])
 ```
 
+## See also
+
+- [createTable](/docs/api/create-table) — create the `Table` instance that owns your columns
+- [createViewModel](/docs/api/create-view-model) — turn column definitions into reactive rows and attributes
+- [createRender](/docs/api/create-render) and [Render](/docs/api/render) — render custom Svelte components or snippets inside cells and headers
+- [HeaderCell](/docs/api/header-cell) and [BodyCell](/docs/api/body-cell) — inspect the header and body cell models produced by your columns
+- [Quick Start](/docs/getting-started/quick-start) — full working example of defining columns and rendering markup
+
 
 
 

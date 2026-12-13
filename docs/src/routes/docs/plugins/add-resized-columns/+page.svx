@@ -95,3 +95,10 @@ The current column widths in pixels, keyed by column id. Assign a new record to 
 ```ts
 columnWidths.current = { ...columnWidths.current, name: 240 }
 ```
+
+## See also
+
+- [addGridLayout](/docs/plugins/add-grid-layout) — CSS Grid table layout for responsive column sizing
+- [addColumnOrder](/docs/plugins/add-column-order) — reorder columns alongside resizing
+- [HeaderCell](/docs/api/header-cell) — reference for `cell.current.attrs` and `cell.current.props`
+- [Kitchen Sink example](/examples/kitchen-sink) — live demo with drag-resizable columns

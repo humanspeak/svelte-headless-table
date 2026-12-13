@@ -23,7 +23,7 @@ sidebar_title: addPagination
 
 `addPagination` paginates the table by page index.
 
-<Admonition type="note">Render <a href="/docs/api/table-view-model#tableviewmodel-current-pagerows-bodyrow"><code>vm.current.pageRows</code></a> instead of <code>vm.current.rows</code>.</Admonition>
+<Admonition type="note">Render <a href="/docs/api/table-view-model#tableviewmodelcurrentpagerows-bodyrow"><code>vm.current.pageRows</code></a> instead of <code>vm.current.rows</code>.</Admonition>
 
 ```svelte {5,11}
 <script>
@@ -56,7 +56,7 @@ Default `0`.
 Default `10`.
 
 ### `serverSide?: boolean`
-If `true`, use server-side pagination by updating the table's <a href="/docs/api/create-table#createtable-data-plugins-table">data</a>.
+If `true`, use server-side pagination by updating the table's <a href="/docs/api/create-table#createtable-data-plugins--table">data</a>.
 
 ### `serverItemCount: number | (() => number) | ReadonlyBox<number>`
 Total item count when using server-side pagination. Required if `serverSide = true`. Pass a getter to make it reactive:
@@ -101,8 +101,8 @@ const columns = table.createColumns([
 
 ## Interactions
 
-- Page size counts every row `pageRows` receives: group header rows from `addGroupBy` and expanded children from `addExpandedRows` both take a slot.
-- Sorting and filtering run before pagination, so `pageCount` reflects the filtered, sorted set.
+- Page size counts every row `pageRows` receives: group header rows from [addGroupBy](/docs/plugins/add-group-by) and expanded children from [addExpandedRows](/docs/plugins/add-expanded-rows) both take a slot.
+- Sorting ([addSortBy](/docs/plugins/add-sort-by)) and filtering ([addColumnFilters](/docs/plugins/add-column-filters), [addTableFilter](/docs/plugins/add-table-filter)) run before pagination, so `pageCount` reflects the filtered, sorted set.
 
 ## Plugin State
 

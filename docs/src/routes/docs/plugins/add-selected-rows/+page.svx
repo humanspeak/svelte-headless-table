@@ -64,9 +64,9 @@ const columns = table.createColumns([
 
 ## Interactions
 
-- `allPageRowsSelected` and `somePageRowsSelected` are scoped to the current page from `addPagination`, not the whole data set. Use `allRowsSelected` for the entire table.
+- `allPageRowsSelected` and `somePageRowsSelected` are scoped to the current page from [addPagination](/docs/plugins/add-pagination), not the whole data set. Use `allRowsSelected` for the entire table.
 - The page-scoped values read the view model's `current.pageRows`, which is computed on demand, so they work the same in a template, a test or headless code.
-- With `addSubRows`, selecting a parent selects its sub-rows, and `someSubRowsSelected` / `allSubRowsSelected` on the parent reflect the children's state.
+- With [addSubRows](/docs/plugins/add-sub-rows), selecting a parent selects its sub-rows, and `someSubRowsSelected` / `allSubRowsSelected` on the parent reflect the children's state.
 
 ## Plugin State
 
@@ -133,4 +133,11 @@ A checkbox takes the boxes as props:
 
 
 <SimpleSelectedDemo />
+
+## See also
+
+- [BodyRow](/docs/api/body-row) — reference for `row.dataId` and `row.current.props`
+- [createRender](/docs/api/create-render) — render custom selection checkboxes inside cells and headers
+- [shadcn-svelte Data Table Tutorial](/docs/guides/shadcn-svelte) — row selection with shadcn-svelte checkboxes
+- [Kitchen Sink example](/examples/kitchen-sink) — multi-row selection composed with sorting, filtering, and pagination
 

@@ -23,7 +23,7 @@ sidebar_title: addVirtualScroll
 
 `addVirtualScroll` enables virtualized table rendering for large datasets (10,000+ rows). Only visible rows plus a configurable buffer are rendered in the DOM, dramatically improving performance.
 
-<Admonition type="note">Render <a href="/docs/api/table-view-model#tableviewmodel-current-pagerows-bodyrow"><code>vm.current.pageRows</code></a> instead of <code>vm.current.rows</code>.</Admonition>
+<Admonition type="note">Render <a href="/docs/api/table-view-model#tableviewmodelcurrentpagerows-bodyrow"><code>vm.current.pageRows</code></a> instead of <code>vm.current.rows</code>.</Admonition>
 
 ## Basic Usage
 
@@ -361,3 +361,11 @@ Manually notify the plugin that a row has been measured. Usually not needed when
 - The `estimatedRowHeight` doesn't need to be exact - actual heights are measured automatically
 - For very large datasets (100,000+ rows), combine server-side paging with [sparse mode](#sparse-mode-server-paged-datasets) so only the pages you look at are ever held in memory
 - Avoid complex components in cells that cause expensive re-renders
+
+## See also
+
+- [Virtual Scroll live example](/examples/virtual-scroll) — interactive 10,000-row virtualized table with sticky headers, sorting, and source code
+- [addPagination](/docs/plugins/add-pagination) — discrete page navigation when you prefer pages over continuous scrolling
+- [TableViewModel](/docs/api/table-view-model) — reference for `vm.current.pageRows` and `vm.current.visibleColumns`
+- [Svelte Headless Table vs AG Grid](/compare/vs-ag-grid) — compare MIT virtualized tables against enterprise grid suites
+- Need a standalone virtualized list outside a `<table>` (such as feeds, logs, or chat timelines)? Check out our sister library [@humanspeak/svelte-virtual-list](https://virtuallist.svelte.page).

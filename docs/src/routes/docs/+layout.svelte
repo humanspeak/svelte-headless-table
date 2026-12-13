@@ -15,9 +15,11 @@
     // page.data.title, which our .svx pages don't populate.
     const breadcrumbResolver = (pathname: string) => {
         const title = getDocsTitleByPath(docsSections, pathname)
-        return title && pathname !== '/docs'
-            ? [{ title: 'Docs', href: '/docs' }, { title }]
-            : [{ title: 'Docs' }]
+        if (!title || pathname === '/docs') return [{ title: 'Docs' }]
+        if (pathname === '/docs/getting-started/overview') {
+            return [{ title: 'Docs' }, { title }]
+        }
+        return [{ title: 'Docs', href: '/docs/getting-started/overview' }, { title }]
     }
 
     // FAQPage JSON-LD for the docs root. These four disambiguation

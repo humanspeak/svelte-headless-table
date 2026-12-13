@@ -24,14 +24,25 @@ Svelte Headless Table is designed with extensibility in mind. Its complex featur
 
 <ul class="grid text-sm md:text-base grid-cols-2 gap-2 p-0 lg:grid-cols-3">
   {#each [
-    'addSortBy', 'addColumnFilters', 'addTableFilter',
-    'addColumnOrder', 'addHiddenColumns', 'addPagination',
-    'addSubRows', 'addGroupBy', 'addExpandedRows',
-    'addSelectedRows', 'addResizedColumns', 'addGridLayout',
-    'addVirtualScroll'
-  ] as pluginName}
+    { name: 'addSortBy', href: '/docs/plugins/add-sort-by' },
+    { name: 'addColumnFilters', href: '/docs/plugins/add-column-filters' },
+    { name: 'addTableFilter', href: '/docs/plugins/add-table-filter' },
+    { name: 'addColumnOrder', href: '/docs/plugins/add-column-order' },
+    { name: 'addHiddenColumns', href: '/docs/plugins/add-hidden-columns' },
+    { name: 'addPagination', href: '/docs/plugins/add-pagination' },
+    { name: 'addSubRows', href: '/docs/plugins/add-sub-rows' },
+    { name: 'addGroupBy', href: '/docs/plugins/add-group-by' },
+    { name: 'addExpandedRows', href: '/docs/plugins/add-expanded-rows' },
+    { name: 'addSelectedRows', href: '/docs/plugins/add-selected-rows' },
+    { name: 'addResizedColumns', href: '/docs/plugins/add-resized-columns' },
+    { name: 'addGridLayout', href: '/docs/plugins/add-grid-layout' },
+    { name: 'addFlatten', href: '/docs/plugins/add-flatten' },
+    { name: 'addDataExport', href: '/docs/plugins/add-data-export' },
+    { name: 'addVirtualScroll', href: '/docs/plugins/add-virtual-scroll' }
+  ] as plugin (plugin.href)}
     <li class="flex gap-2 items-center m-0 list-none">
-      <CircleCheck class="size-4 text-brand-500 m-0 shrink-0" /> <code class="m-0">{pluginName}</code>
+      <CircleCheck class="size-4 text-brand-500 m-0 shrink-0" />
+      <a href={plugin.href} class="no-underline hover:underline"><code class="m-0">{plugin.name}</code></a>
     </li>
   {/each}
 </ul>
@@ -40,7 +51,7 @@ Svelte Headless Table is designed with extensibility in mind. Its complex featur
 
 Svelte Headless Table treats each plugin as an extension to its core. Every plugin optionally defines transformations on the rows and columns of the table, and extends the functionality of column definitions, rows, and cells.
 
-For this example, we extend a basic table with `addSortBy` and `addColumnOrder`.
+For this example, we extend a basic table with [addSortBy](/docs/plugins/add-sort-by) and [addColumnOrder](/docs/plugins/add-column-order).
 
 ```ts {3-4}
 const table = createTable(() => data, {
@@ -112,3 +123,9 @@ const deriveRows: DeriveRowsFn<Item> = (rows) => {
 Three rules keep a plugin correct: never write state while a getter or `$derived` evaluates; allocate event handlers once per component in the hook factory; and read pre-transform rows from `upstream` instead of copying them into state.
 
 <Admonition type="tip">The <a href="/docs/guides/migrating-to-v7#writing-a-v7-plugin">migration guide</a> walks through a complete plugin with a <code>deriveRows</code> transformation, a header-cell hook and plugin state.</Admonition>
+
+## See also
+
+- [Overview](/docs/getting-started/overview) — installation and core table architecture
+- [Kitchen Sink example](/examples/kitchen-sink) — see all plugins composed onto a single interactive table
+- [Compare Svelte table libraries](/compare) — see how these 15 composable plugins stack up against TanStack Table, `@vincjo/datatables`, and AG Grid

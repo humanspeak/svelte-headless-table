@@ -84,4 +84,11 @@ Active column id order. Assign a new array to reorder:
 columnIdOrder.current = ['email', 'name', 'age']
 ```
 
+## See also
+
+- [addHiddenColumns](/docs/plugins/add-hidden-columns) — toggle column visibility alongside reordering
+- [addResizedColumns](/docs/plugins/add-resized-columns) — drag-resize column widths
+- [Plugins Overview](/docs/plugins/overview) — how plugin ordering and `vm.pluginStates` work
+- [Kitchen Sink example](/examples/kitchen-sink) — live demo with column reordering composed alongside other plugins
+
 

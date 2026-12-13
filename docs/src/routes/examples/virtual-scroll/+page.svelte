@@ -7,7 +7,7 @@
         getSeoContext,
         type ExampleSection
     } from '@humanspeak/docs-kit'
-    import { Database, Gauge, Layers } from '@lucide/svelte'
+    import { Database, ExternalLink, Gauge, Layers } from '@lucide/svelte'
     import { demoCodeSample } from '#lib/demo-loaders.js'
     import VirtualScrollDefault from '#lib/examples/virtual-scroll/demos/Default.svelte'
 
@@ -39,7 +39,7 @@
             tag: 'VIRTUALIZE',
             title: { prefix: 'render ', accent: 'thousands', end: '.' },
             description:
-                'A 10,000-row table that mounts only the viewport-visible rows. Sorting, filtering, and pagination still see every row — but the DOM stays small.',
+                'A 10,000-row table powered by [`addVirtualScroll`](/docs/plugins/add-virtual-scroll) that mounts only the viewport-visible rows. [Sorting](/docs/plugins/add-sort-by), filtering, and [pagination](/docs/plugins/add-pagination) still see every row — while the DOM stays small.',
             snippet: defaultSection,
             codeSnippet: defaultCode,
             notes: defaultNotes,
@@ -57,9 +57,11 @@
         <li>
             <Gauge />
             <span>
-                <code>addVirtualScroll</code> measures the scroll container and produces a thin
-                window of <code>visibleRows</code> — your render loop iterates that instead of the full
-                dataset.
+                <a href="/docs/plugins/add-virtual-scroll"><code>addVirtualScroll</code></a>
+                measures the scroll container and produces a thin window of
+                <a href="/docs/api/table-view-model#tableviewmodelcurrentpagerows-bodyrow"
+                    ><code>vm.current.pageRows</code></a
+                > — your render loop iterates that instead of the full dataset.
             </span>
         </li>
         <li>
@@ -72,8 +74,19 @@
         <li>
             <Database />
             <span>
-                Sorting and filtering still iterate the full dataset — they're upstream of the
-                windowing layer — so derived totals stay correct.
+                <a href="/docs/plugins/add-sort-by">Sorting</a> and
+                <a href="/docs/plugins/add-column-filters">filtering</a> still iterate the full dataset
+                — they're upstream of the windowing layer — so derived totals stay correct.
+            </span>
+        </li>
+        <li>
+            <ExternalLink />
+            <span>
+                Building a standalone virtualized list outside a <code>&lt;table&gt;</code> (feeds,
+                logs, chat)? Use our sister library
+                <a href="https://virtuallist.svelte.page" target="_blank" rel="noopener noreferrer"
+                    ><code>@humanspeak/svelte-virtual-list</code></a
+                >.
             </span>
         </li>
     </ul>

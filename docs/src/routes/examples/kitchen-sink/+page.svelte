@@ -39,7 +39,7 @@
             tag: 'COMPOSE',
             title: { prefix: 'every ', accent: 'plugin', end: '.' },
             description:
-                'A single table wired through `createTable` with the full plugin stack composed at once — text + column filters, sortable headers, pagination, sub-rows, group-by, expansion, selection, column resizing, hidden columns, column ordering, and data export.',
+                'A single table wired through [`createTable`](/docs/api/create-table) with the full [plugin stack](/docs/plugins/overview) composed at once — text + column filters, sortable headers, pagination, sub-rows, group-by, expansion, selection, column resizing, hidden columns, column ordering, and data export.',
             snippet: defaultSection,
             codeSnippet: defaultCode,
             notes: defaultNotes,
@@ -57,16 +57,24 @@
         <li>
             <Puzzle />
             <span>
-                Plugins compose declaratively on the second argument to <code>createTable</code> — each
-                one returns a fresh instance, so order doesn't matter for setup, only for which derived
-                state wraps which.
+                Plugins compose declaratively on the second argument to <a
+                    href="/docs/api/create-table"><code>createTable</code></a
+                >
+                — see the <a href="/docs/plugins/overview">plugin system guide</a> for how plugin order
+                shapes derived state.
             </span>
         </li>
         <li>
             <Layers />
             <span>
-                Header + body rows are produced by separate methods on the view model so you can
-                inject merge, group, and resize behaviour without rewriting the render loop.
+                Header + body rows are exposed through the <a href="/docs/api/table-view-model"
+                    ><code>TableViewModel</code></a
+                >
+                so you can compose <a href="/docs/plugins/add-sort-by">sorting</a>,
+                <a href="/docs/plugins/add-column-filters">filtering</a>,
+                <a href="/docs/plugins/add-pagination">pagination</a>, and
+                <a href="/docs/plugins/add-resized-columns">column resizing</a> without rewriting the
+                render loop.
             </span>
         </li>
         <li>
@@ -74,7 +82,7 @@
             <span>
                 Filter renderers (<code>TextFilter</code>, <code>NumberRangeFilter</code>,
                 <code>SelectFilter</code>) are ordinary Svelte components passed through
-                <code>createRender</code> — bring your own UI library.
+                <a href="/docs/api/create-render"><code>createRender</code></a> — bring your own UI library.
             </span>
         </li>
     </ul>

@@ -13,6 +13,7 @@ import adapter from '@sveltejs/adapter-cloudflare'
 import { sveltekit } from '@sveltejs/kit/vite'
 import { vitePreprocess } from '@sveltejs/vite-plugin-svelte'
 import tailwindcss from '@tailwindcss/vite'
+import GithubSlugger from 'github-slugger'
 import { mdsvex } from 'mdsvex'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -44,6 +45,52 @@ const highlighter = await createHighlighter({
     themes: ['github-light', 'one-dark-pro'],
     langs: ['javascript', 'typescript', 'svelte', 'html', 'css', 'json', 'bash', 'shell']
 })
+
+// Rehype plugin: emit build-time heading IDs using github-slugger (matching
+// docs-kit's client-side `extractHeadings`) so SSR HTML has stable `id`
+// attributes for native browser fragment jumps and crawlers.
+interface HastNode {
+    type?: string
+    tagName?: string
+    value?: string
+    properties?: Record<string, unknown>
+    children?: HastNode[]
+}
+
+const HEADING_TAG = /^h[1-6]$/
+
+const decodeHtmlEntities = (value: string): string =>
+    value
+        .replace(/&#x([0-9a-fA-F]+);/g, (_, hex) => String.fromCodePoint(parseInt(hex, 16)))
+        .replace(/&#(\d+);/g, (_, dec) => String.fromCodePoint(parseInt(dec, 10)))
+        .replace(/&lt;/g, '<')
+        .replace(/&gt;/g, '>')
+        .replace(/&quot;/g, '"')
+        .replace(/&apos;/g, "'")
+        .replace(/&amp;/g, '&')
+
+const headingTextOf = (node: HastNode): string => {
+    if (node.type === 'text') return decodeHtmlEntities(node.value ?? '')
+    return (node.children ?? []).map(headingTextOf).join('')
+}
+
+const rehypeHeadingIds = () => (tree: HastNode) => {
+    const slugger = new GithubSlugger()
+    let index = 0
+    const visit = (node: HastNode | undefined) => {
+        if (!node) return
+        if (node.type === 'element' && node.tagName && HEADING_TAG.test(node.tagName)) {
+            const props = (node.properties ??= {})
+            if (!props.id) {
+                const text = headingTextOf(node).trim()
+                props.id = text ? slugger.slug(text) : `heading-${index}`
+            }
+            index++
+        }
+        for (const child of node.children ?? []) visit(child)
+    }
+    visit(tree)
+}
 
 export default defineConfig({
     // docs-kit Vite plugins, all running on `buildStart` and watching via
@@ -157,8 +204,9 @@ export default defineConfig({
                 vitePreprocess(),
                 mdsvex({
                     extensions: ['.md', '.svx'],
-                    // Keep authored casing on identifier headings (createColumns, signatures).
-                    rehypePlugins: [rehypeKeepCase],
+                    // Keep authored casing on identifier headings (createColumns, signatures)
+                    // and emit build-time github-slugger IDs matching docs-kit's TOC extractor.
+                    rehypePlugins: [rehypeKeepCase, rehypeHeadingIds],
                     highlight: {
                         highlighter: async (code, lang) => {
                             lang ??= 'text'

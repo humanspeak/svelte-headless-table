@@ -71,4 +71,11 @@ const { depth } = pluginStates.flatten
 ### `depth: Box<number>`
 Current flatten depth. Assign to change it: `depth.current = 1`.
 
+## See also
+
+- [addSubRows](/docs/plugins/add-sub-rows) — define hierarchical sub-rows to flatten
+- [addGroupBy](/docs/plugins/add-group-by) — aggregate rows into groups modeled as sub-rows
+- [addExpandedRows](/docs/plugins/add-expanded-rows) — interactively expand and collapse sub-rows instead of flattening them
+- [Plugins Overview](/docs/plugins/overview) — explore all 15 composable plugins
+
 

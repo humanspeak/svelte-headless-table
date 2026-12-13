@@ -40,7 +40,7 @@ The attributes and plugin props of the `<tr>` element as plain reactive values. 
 
 ### `cells: HeaderCell[]`
 
-An array of <a href="./header-cell">`HeaderCell`</a>s to iterate over and apply onto `<th>` elements.
+An array of <a href="/docs/api/header-cell">`HeaderCell`</a>s to iterate over and apply onto `<th>` elements.
 
 `cells` only includes the cells of <strong>visible columns</strong>.
 

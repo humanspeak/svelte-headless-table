@@ -36,3 +36,15 @@
     background-size: 200% 100%;
     animation: sheen 6s ease-in-out infinite;
 }
+
+.dk-ex-desc a,
+.dk-ex-notes a {
+    color: var(--brut-accent);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.dk-ex-desc a:hover,
+.dk-ex-notes a:hover {
+    color: var(--brut-accent-hover);
+}

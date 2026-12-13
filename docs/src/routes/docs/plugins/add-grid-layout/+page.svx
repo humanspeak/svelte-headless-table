@@ -27,4 +27,11 @@ sidebar_title: addGridLayout
 
 <!-- Port demo from docs-old if needed -->
 
+## See also
+
+- [addResizedColumns](/docs/plugins/add-resized-columns) — pair CSS Grid layout with drag-resizable column widths
+- [TableViewModel](/docs/api/table-view-model) — how `tableAttrs`, `tableHeadAttrs`, and `tableBodyAttrs` apply layout attributes
+- [Plugins Overview](/docs/plugins/overview) — explore all 15 composable plugins
+- [shadcn-svelte Data Table Tutorial](/docs/guides/shadcn-svelte) — styling headless tables with Tailwind and shadcn-svelte
+
 
