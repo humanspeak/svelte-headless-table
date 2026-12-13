@@ -1,6 +1,6 @@
 ---
 title: createTable
-description: Define your data source and the plugins to use
+description: API reference for createTable in @humanspeak/svelte-headless-table v7: pass arrays or reactive $state getters, configure plugins, and migrate from v6 stores.
 sidebar_title: createTable
 ---
 
@@ -9,8 +9,8 @@ sidebar_title: createTable
   import { getSeoContext } from '@humanspeak/docs-kit'
   const seo = getSeoContext()
   if (seo) {
-      seo.title = 'createTable API - Svelte Headless Table'
-      seo.description = 'Learn how to use createTable to define your data source and configure plugins for building powerful, type-safe headless data tables in your Svelte 5 application'
+      seo.title = 'createTable(data, plugins) — Svelte 5 Headless Table API'
+      seo.description = 'API reference for createTable in @humanspeak/svelte-headless-table v7: pass arrays or reactive $state getters, configure plugins, and migrate from v6 stores.'
       seo.ogTitle = 'createTable API'
       seo.ogTagline = 'Define your data source and configure plugins.'
       seo.ogFeatures = ['createTable', 'Data Source', 'Plugin Config', 'Type-Safe']

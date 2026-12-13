@@ -1,48 +1,66 @@
 {
-    "_non_goals_drift_note": "config.non_goals still lists 'built-in virtualization' as a non-goal but addVirtualScroll ships (improved in 6.2.0), src/lib/plugins/addVirtualScroll.ts is in the tree, docs/compare pages advertise 'integrated virtual scrolling', and the active branch is feat/virtual-scroll-viewport-range; config.self_features omits addVirtualScroll/addDataExport/addFlatten/addGridLayout. Flagged 2026-08-30, re-flagged 09-04, 09-07, 09-12 09-15, 09-19 and 09-25 (7th consecutive). Risk: non_goals suppresses gap reporting, so as written it would mute a virtualization gap on a feature we actively ship. 2026-09-29: now ticketed as HUM-32 - ticket is the source of truth; stop re-flagging in digest.",
-    "_npm_downloads_caveat": "2026-09-12: all 11 packages fell 13-48% simultaneously, immediately after the 09-07 pull returned byte-identical figures to 09-04. Registry download window is misbehaving across two consecutive runs - treat weekly_downloads as unreliable, not as real movement. Stars moved normally. 2026-09-15: all packages recovered 1-8% - partial rebound, still treat loosely. 2026-09-19: all packages rose 16-57% together - registry-window rebound, still treat loosely. 2026-09-25: all packages fell 24-36% together again - registry-window noise, not movement. 2026-09-29: all packages rose 36-178% together - registry-window noise again. 2026-10-03: mixed (-8% to +19%) except self +88% (3,799->7,148) in the v7.0 release week - plausibly real, watch.",
+    "_non_goals_drift_note": "config.non_goals still lists 'built-in virtualization' as a non-goal but addVirtualScroll ships (improved in 6.2.0), src/lib/plugins/addVirtualScroll.ts is in the tree, docs/compare pages advertise 'integrated virtual scrolling', and the active branch is feat/virtual-scroll-viewport-range; config.self_features omits addVirtualScroll/addDataExport/addFlatten/addGridLayout. Flagged 2026-08-30, re-flagged 09-04, 09-07, 09-12 09-15, 09-19 and 09-25 (7th consecutive). Risk: non_goals suppresses gap reporting, so as written it would mute a virtualization gap on a feature we actively ship. 2026-09-29: now ticketed as HUM-32 (HUM-38 after the 2026-10-25 Paperclip rebuild) - ticket is the source of truth; stop re-flagging in digest.",
+    "_npm_downloads_caveat": "2026-09-12: all 11 packages fell 13-48% simultaneously, immediately after the 09-07 pull returned byte-identical figures to 09-04. Registry download window is misbehaving across two consecutive runs - treat weekly_downloads as unreliable, not as real movement. Stars moved normally. 2026-09-15: all packages recovered 1-8% - partial rebound, still treat loosely. 2026-09-19: all packages rose 16-57% together - registry-window rebound, still treat loosely. 2026-09-25: all packages fell 24-36% together again - registry-window noise, not movement. 2026-09-29: all packages rose 36-178% together - registry-window noise again. 2026-10-03: mixed (-8% to +19%) except self +88% (3,799->7,148) in the v7.0 release week - plausibly real, watch. 2026-10-23: all fell 17-58%. 2026-10-31: all rose together (TanStack +115%, vincjo +117%, svelte-table +154%, self 1,135->2,841) - rebound noise. 2026-11-06: normal spread (self +13%, TanStack +4%, vincjo -8%, svelte-table -10%). 2026-11-09: self +35% (3,221->4,363) while rivals +2-5% - watch. 2026-11-15: normal spread (self +8%, TanStack -2%, vincjo +34%, svelte-table -31%). 2026-11-19: self +25% (4,708->5,885), TanStack +3%, vincjo -6%, svelte-table -39%, handsontable +12% - mixed spread. 2026-11-22: self -3%, TanStack +1%, vincjo -1%, svelte-table -42%, original -14%, handsontable +12% - mixed. 2026-11-25: self -8% (5,684->5,212), TanStack +6%, vincjo -1%, svelte-table -8%, original -8%, handsontable -2% - mixed. 2026-11-29: self -19% (5,212->4,196), TanStack +3%, vincjo -10%, svelte-table -29%, ag-grid -20%, handsontable -8% - broad dip, noise. 2026-12-02: self -6% (4,196->3,949), TanStack -5%, vincjo -4%, svelte-table +1%, original +8%, handsontable +5% - mixed, noise. 2026-12-07: self +34% (3,949->5,309), TanStack +9%, vincjo -8%, svelte-table +23%, original +23%, ag-grid +19%, handsontable +3% - broad rise, self outpaced all. 2026-12-13: self -10% (5,309->4,784), TanStack +3%, vincjo -14%, svelte-table +21%, original -6%, ag-grid +4%, handsontable -3% - mixed, noise.",
     "closed_gaps": [
         {
             "closed": "2026-08-30",
             "gap": "Svelte-5-native is no longer a differentiator vs TanStack",
             "how": "compare-data.ts rewritten — vs-tanstack-table now argues focus-vs-breadth; Svelte 5 Support is them:true",
             "opened": "2026-08-23"
+        },
+        {
+            "id": "gap-ai-agent-skills",
+            "gap": "No AI-agent integration (MCP server / coding skill)",
+            "opened": "2026-09-12",
+            "closed": "2026-10-31",
+            "resolution": "shipped",
+            "how": "7.1.0 (#361) ships four bundled agent skills (core, plugins, migrate-v6-to-v7, migrate-from-svelte-headless-table) tagged tanstack-intent, plus a v7-correct llms.txt",
+            "announced": true,
+            "ticket": "HUM-71"
         }
     ],
     "compare_validation": {
         "@tanstack/svelte-table": {
+            "validated_against_version": "9.3.2",
+            "status": "minor",
             "findings": [
-                "no version bump since 2026-08-30 - tier-2 not re-run",
-                "L41 version string 9.1.2 vs 9.2.4 - folded into HUM-86",
-                "L30 self-side 'stores' claim false since v7.0.0 - HUM-86 (high)",
-                "stars 28,473 vs '28k+' - fair"
-            ],
-            "status": "stale",
-            "validated_against_version": "9.2.4"
+                "L41 version string 9.2.4 vs 9.3.2 - minor, not ticketed; 9.3.2 is a dependency-floor bump only (#6662), no claim flips",
+                "self-side 'stores' claim fixed on main (L30 now 'rune-backed view model')",
+                "L96/L102 benchmark pro/con to revisit when HUM-36 publishes",
+                "stars 28,573 vs '28k+' - fair",
+                "2026-12-02: no version change; stars 28,675 vs '28k+' fair",
+                "2026-12-07: no version change; stars 28,745 vs '28k+' fair",
+                "2026-12-13: no version change; stars 28,784 vs '28k+' fair"
+            ]
         },
         "@vincjo/datatables": {
-            "findings": [
-                "tier-1 clean on competitor side",
-                "L125 self-side 'store-based view model' false since v7.0.0 - HUM-86"
-            ],
-            "status": "stale",
-            "validated_against_version": "2.8.1"
+            "validated_against_version": "2.8.1",
+            "status": "clean",
+            "findings": ["tier-1 clean; 'store-based view model' self-claim gone from main"]
         },
         "ag-grid-community": {
-            "findings": [
-                "L373 note says 'current ag-grid-community is v36.1.0'; now 36.2.0 - version string only - folded into HUM-86",
-                "'~15k' stars vs 15,603 - fair"
-            ],
+            "validated_against_version": "37.0.0",
             "status": "minor",
-            "validated_against_version": "36.2.0"
+            "findings": [
+                "36.3.0 = calculated columns/a11y/Vue slots; no Svelte or licensing change - no claim flips",
+                "L373 note cites v36.2.0 vs 36.3.0 - minor, not ticketed",
+                "'~15k' stars vs 15,672 - fair",
+                "2026-12-13: 37.0.0 major (Opal theme, multi-agg per column, SSRM streaming, VPAT, Angular 21 min); no Svelte or licensing change seen (changelog only partly read) - no claim flips. L373 note still cites v36.2.0 - minor, not ticketed."
+            ]
         },
         "handsontable": {
             "findings": [
                 "18.1.1 bugfix-only (LWC copy/paste, filters crash) - no page impact",
-                "'~22k' stars vs 22,044 - fair"
+                "'~22k' stars vs 22,044 - fair",
+                "2026-11-19: 19.0.0-rc3 prerelease (breaking: NestedRows treegrid a11y, Loading needs Dialog) - recheck page when 19.0 GA",
+                "2026-11-22: 18.1.3 bugfix-only (custom-border scroll perf); page has no version/download figures - clean. 19.0.0-rc5 still rc.",
+                "2026-11-29: 19.0.0 GA removed the free 'non-commercial-and-evaluation' key (#14144; confirmed in license-key docs); Licence cell 'Non-commercial free / Commercial paid' (~L481) stale - ticketed HUM-240. No Svelte wrapper; 'commercial paid' still true.",
+                "2026-12-02: no version change; L481 licence cell still stale on origin/main (main unchanged since 2026-10-28) - HUM-240 open",
+                "2026-12-07: no version change; L481 still stale on origin/main (compare-data.ts last changed 10-04) - HUM-240 open",
+                "2026-12-13: no version change; L481 still stale on origin/main (compare-data.ts last changed 10-04) - HUM-240 open"
             ],
-            "status": "clean",
-            "validated_against_version": "18.1.1"
+            "status": "stale",
+            "validated_against_version": "19.0.0"
         },
         "svelte-table": {
             "findings": [
@@ -54,66 +72,60 @@
     },
     "competitors": [
         {
-            "archived": false,
-            "error": null,
-            "last_publish": "2026-08-28",
-            "last_release": "2026-08-28",
-            "latest_version": "9.2.4",
             "npm": "@tanstack/svelte-table",
             "repo": "TanStack/table",
-            "stars": 28473,
+            "latest_version": "9.3.2",
+            "last_publish": "2026-11-14",
+            "last_release": "2026-11-14",
+            "weekly_downloads": 208926,
+            "stars": 28784,
             "svelte_peer": "^5.0.0",
-            "weekly_downloads": 99762
+            "archived": false,
+            "error": null
         },
         {
-            "archived": false,
-            "error": null,
-            "last_publish": "2026-06-04",
-            "last_release": null,
-            "latest_version": "2.8.1",
             "npm": "@vincjo/datatables",
             "repo": "vincjo/datatables",
+            "latest_version": "2.8.1",
+            "last_publish": "2026-06-04",
+            "last_release": null,
+            "weekly_downloads": 27291,
             "stars": 590,
             "svelte_peer": "^5.56.1",
-            "weekly_downloads": 30553
+            "archived": false,
+            "error": null
         },
         {
-            "archived": false,
-            "error": null,
-            "last_publish": "2025-07-10",
-            "last_release": "2025-07-10",
-            "latest_version": "0.6.5",
             "npm": "svelte-table",
             "repo": "dasDaniel/svelte-table",
-            "stars": 560,
+            "latest_version": "0.6.5",
+            "last_publish": "2025-07-10",
+            "last_release": "2025-07-10",
+            "weekly_downloads": 5053,
+            "stars": 559,
             "svelte_peer": null,
-            "weekly_downloads": 11175
+            "archived": false,
+            "error": null
         }
     ],
-    "fetched_at": "2026-10-03T05:00:22Z",
-    "last_run": "2026-10-03",
+    "fetched_at": "2026-12-13T06:00:50Z",
+    "last_run": "2026-12-13",
     "non_gaps_by_policy": ["column/row pinning", "spreadsheet/grid editing"],
     "open_gaps": [
         {
             "escalated": "2026-09-07",
             "gap": "A headless Svelte 5 rival is outgrowing us on our own positioning",
             "opened": "2026-09-04",
-            "ticket": "HUM-34",
-            "why": "@svgrid/grid (first published 2026-06-16) is headless-first like us, ships virtualization + Excel-style filtering + tree data + pivot, and lists svelte-headless-table / svelte-headless-table-alternative among its npm keywords. v3.0.3 (2026-09-11) adds a hosted MCP server and a migration codemod that handles createColumnHelper columns - it now recruits from TanStack's user base as well as ours. v4.0.0 (2026-09-18, no release notes) adds an Excel spreadsheet mode (formula engine, workbook, SvSheet ribbon) and a Gantt view in @svgrid/enterprise - drifting toward ag-grid/spreadsheet territory (our non-goal), which sharpens our focused-headless argument. 2026-09-25: 4.0.0 was UNPUBLISHED; latest back to 3.0.5 (09-19); spreadsheet/formula work continues on main.",
+            "ticket": "HUM-37",
+            "why": "@svgrid/grid (first published 2026-06-16) is headless-first like us, ships virtualization + Excel-style filtering + tree data + pivot, and lists svelte-headless-table / svelte-headless-table-alternative among its npm keywords. v3.0.3 (2026-09-11) adds a hosted MCP server and a migration codemod that handles createColumnHelper columns - it now recruits from TanStack's user base as well as ours. v4.0.0 (2026-09-18, no release notes) adds an Excel spreadsheet mode (formula engine, workbook, SvSheet ribbon) and a Gantt view in @svgrid/enterprise - drifting toward ag-grid/spreadsheet territory (our non-goal), which sharpens our focused-headless argument. 2026-09-25: 4.0.0 was UNPUBLISHED; latest back to 3.0.5 (09-19); spreadsheet/formula work continues on main. 2026-10-31: 3.0.21-3.0.30 since 10-23 - selection/delete at millions of rows, grouping at scale, @svgrid/grid-wc web component + React wrapper (going multi-framework); enterprise pack moved to a private submodule. 8,547/wk vs our 2,841. 2026-11-06: 3.0.31-3.0.32 patch churn (ColumnDef.description, groupValue/groupOrder); 6,819/wk vs our 3,221. 2026-12-13: downloads fell 10,580->5,539 (-48%) with no release, now near our 4,784.",
             "worth_doing": "yes - promote to competitors and add a vs-svgrid compare page. 7th run pending a maintainer decision; 4,043/wk vs our 1,596 on 2026-09-25 (both in a registry-wide dip)."
         },
         {
             "gap": "No published large-table performance numbers",
             "opened": "2026-08-23",
-            "ticket": "HUM-33",
-            "why": "TanStack v9 advertises up to 90% memory savings and 40-70% faster row models; @svgrid/grid claims 2x-2.5x. We publish nothing and our own consUs admits it.",
-            "worth_doing": "yes - a modest benchmark page; most actionable gap on the list"
-        },
-        {
-            "gap": "No AI-agent integration (MCP server / coding skill)",
-            "opened": "2026-09-12",
-            "why": "@svgrid/grid 3.0.0 ships a hosted MCP server at tool-name parity plus an installable AI coding skill; nothing in our tree mentions MCP. As coding agents increasingly select libraries, being drivable by an agent is a distribution channel.",
-            "worth_doing": "likely yes - cheap relative to the benchmark/worker work"
+            "ticket": "HUM-36",
+            "why": "TanStack v9 advertises up to 90% memory savings and 40-70% faster row models; @svgrid/grid claims 2x-2.5x. We publish nothing and our own consUs admits it. 2026-10-31: #362 merged a head-to-head bench vs TanStack v9 (scripts/compare-bench-results.md: mount 10K ~2.2x slower, page turn 1.26x slower, sort 0.75x, filter 0.55x); not yet a docs page.",
+            "worth_doing": "yes - bench exists; publish the page and pin versions in config.benchmarks"
         },
         {
             "gap": "Off-main-thread (worker) row models",
@@ -129,37 +141,39 @@
         }
     ],
     "project": "@humanspeak/svelte-headless-table",
+    "queryhippo": {
+        "property_id": "ba9c9f47-3b0f-4b0c-a51b-aced184d2de1"
+    },
     "repo_triage": {
-        "_note": "inbox clear (authenticated, no errors); 0 bot PRs.",
+        "since": "2026-12-07",
+        "new_external_prs": 0,
+        "new_external_issues": 0,
         "awaiting_your_reply": 0,
         "bots": {
-            "issues": 0,
-            "prs": 0
+            "prs": 0,
+            "issues": 0
         },
-        "new_external_issues": 0,
-        "new_external_prs": 0,
-        "since": "2026-09-29"
+        "_note": "inbox clear (authenticated)"
     },
     "self": {
-        "archived": false,
-        "error": null,
-        "last_publish": "2026-09-29",
-        "last_release": "2026-09-29",
-        "latest_version": "7.0.1",
         "npm": "@humanspeak/svelte-headless-table",
         "repo": "humanspeak/svelte-headless-table",
-        "stars": 36,
+        "latest_version": "7.1.0",
+        "last_publish": "2026-10-28",
+        "last_release": "2026-10-28",
+        "weekly_downloads": 4784,
+        "stars": 38,
         "svelte_peer": "^5.30.0",
-        "weekly_downloads": 7148
+        "archived": false,
+        "error": null
     },
     "seo": {
-        "_note": "2026-10-03: QueryHippo e11ac1d7 (low volume, not actionable): pos 8.5->6.4, clicks 20->30. svelte data table 18.9->10.6. Recs with tickets: HUM-30, HUM-31.",
+        "_note": "2026-12-13: QueryHippo to 2026-12-10, 4f54579f (insufficient volume): clicks 27->24, impr 1313->1777, CTR 2.06%->1.35%, pos 11.3->23.0 (deep pages pos 35-45 gaining impr). Tracked 3a76db10: 'svelte table' STABLE (was decline last run), impr 121->135, pos 12.0->11.0, last week 8.4. Pages 32e5c92f: shadcn guide 134->270 impr CTR 0.7%; overview 34->101; editable-table 74->117; virtual-scroll 20->59; migrating guide pos 4->31 (16->4 impr). Queries eb7fa36a (min_impr 5): 'tanstack table svelte' visibility_improved 10.2->7.0; 'svelte tables' 3 clicks pos 8; 'shadcn table' pos 77->19. Sitemap ok 46 URLs, 24 without impressions. origin/main unchanged since 2026-10-28; no change markers.",
         "export_date": "2026-10-03",
         "recommendations_open": [
             "rewrite /docs/guides/shadcn-svelte title/meta for 'shadcn svelte table' (4046 impr @ 0.20% CTR, pos 6.2) — PRIORITY",
             "rewrite homepage title/meta (12560 impr @ 0.92% CTR, pos 7.8)",
             "add meta descriptions to /docs/api/create-table and /docs/api/render (0 clicks)",
-            "publish 'migrating from svelte-headless-table 0.17.x' page",
             "audit addHiddenColumns/hiddenColumnIds docs page for the query it ranks on",
             "track 'shadcn svelte table', 'svelte tables', 'headless table' via GSC (Ahrefs cancelled)"
         ],
@@ -220,7 +234,7 @@
                 "query": "npm svelte-headless-table 0.17.4 package"
             }
         ],
-        "trends_latest_date": "2026-09-29",
+        "trends_latest_date": "2026-12-10",
         "underperforming_pages": [
             {
                 "ctr": 0.96,
@@ -261,124 +275,129 @@
         ]
     },
     "tickets": {
+        "last_checked": "2026-12-13",
+        "_note": "Identifiers renumbered by the 2026-10-25 Paperclip rebuild; vs-pages-store-based-self-claim no longer exists in Paperclip and is fixed on main.",
         "known": {
-            "config-non-goals-virtualization-drift": {
-                "identifier": "HUM-32",
-                "status": "todo"
-            },
-            "gap-large-table-benchmarks": {
-                "identifier": "HUM-33",
+            "seo-shadcn-guide-title-meta": {
+                "identifier": "HUM-34",
                 "status": "todo"
             },
             "seo-homepage-title-meta": {
-                "identifier": "HUM-31",
+                "identifier": "HUM-35",
                 "status": "todo"
             },
-            "seo-shadcn-guide-title-meta": {
-                "identifier": "HUM-30",
-                "status": "todo"
-            },
-            "vs-pages-store-based-self-claim": {
-                "identifier": "HUM-86",
+            "gap-large-table-benchmarks": {
+                "identifier": "HUM-36",
                 "status": "todo"
             },
             "watchlist-svgrid-grid": {
-                "identifier": "HUM-34",
+                "identifier": "HUM-37",
+                "status": "todo"
+            },
+            "config-non-goals-virtualization-drift": {
+                "identifier": "HUM-38",
+                "status": "todo"
+            },
+            "gap-ai-agent-skills": {
+                "identifier": "HUM-71",
+                "status": "done"
+            },
+            "vs-handsontable-licence-claim": {
+                "identifier": "HUM-240",
                 "status": "todo"
             }
-        },
-        "last_checked": "2026-10-03"
+        }
     },
     "watchlist": [
         {
-            "archived": false,
-            "error": null,
-            "last_publish": "2024-10-28",
-            "last_release": "2024-10-28",
-            "latest_version": "0.18.3",
             "npm": "svelte-headless-table",
             "repo": "bryanmylee/svelte-headless-table",
+            "latest_version": "0.18.3",
+            "last_publish": "2024-10-28",
+            "last_release": "2024-10-28",
+            "weekly_downloads": 21921,
             "stars": 482,
             "svelte_peer": "^4.0.0",
-            "weekly_downloads": 33088
+            "archived": false,
+            "error": null
         },
         {
-            "archived": false,
-            "error": null,
-            "last_publish": "2026-09-16",
-            "last_release": "2026-09-16",
-            "latest_version": "36.2.0",
             "npm": "ag-grid-community",
             "repo": "ag-grid/ag-grid",
-            "stars": 15626,
+            "latest_version": "37.0.0",
+            "last_publish": "2026-12-09",
+            "last_release": "2026-12-09",
+            "weekly_downloads": 5520571,
+            "stars": 15712,
             "svelte_peer": null,
-            "weekly_downloads": 4090001
+            "archived": false,
+            "error": null
         },
         {
-            "archived": false,
-            "error": null,
-            "last_publish": "2026-09-15",
-            "last_release": "2026-09-15",
-            "latest_version": "18.1.1",
             "npm": "handsontable",
             "repo": "handsontable/handsontable",
-            "stars": 22057,
+            "latest_version": "19.0.0",
+            "last_publish": "2026-11-26",
+            "last_release": "2026-11-26",
+            "weekly_downloads": 394035,
+            "stars": 22086,
             "svelte_peer": null,
-            "weekly_downloads": 405542
+            "archived": false,
+            "error": null
         }
     ],
     "watchlist_candidates": [
         {
-            "_refreshed": "2026-10-03",
+            "_refreshed": "2026-12-13",
             "first_publish": "2026-06-16",
-            "last_publish": "2026-09-30",
-            "latest_version": "3.0.7",
+            "last_publish": "2026-12-01",
+            "latest_version": "3.0.43",
             "npm": "@svgrid/grid",
             "repo": "sv-grid/sv-grid",
             "stars": 180,
-            "status": "ticketed HUM-34 (promotion decision)",
+            "status": "ticketed HUM-37 (promotion decision)",
             "surfaced": "2026-09-04",
             "svelte_peer": "^5.0.0",
-            "weekly_downloads": 4545,
-            "why": "headless-first Svelte 5 data grid; npm keywords explicitly include 'svelte-headless-table' and 'svelte-headless-table-alternative'; row+column virtualization (1M rows), Excel-style filters, tree data, pivot, server-side data. v3.0.3 (2026-09-11) is a major: hosted MCP server at tool-name parity, an installable AI coding skill, and a migration codemod handling createColumnHelper columns - i.e. a funnel aimed at TanStack users too. No GitHub release notes for 3.0.x yet; read from packages/grid/CHANGELOG.md. v4.0.0 (2026-09-18): spreadsheet mode + formula engine, Gantt view in @svgrid/enterprise, server-side row model updates; CHANGELOG not yet updated past 3.0.0 - read commits. 2026-09-25: 4.0.0 unpublished; dist-tag latest=3.0.5. 2026-09-28: 3.0.6 release housekeeping; spreadsheet features moved to paid @svgrid/enterprise 3.1.0."
+            "weekly_downloads": 5539,
+            "why": "headless-first Svelte 5 data grid; npm keywords explicitly include 'svelte-headless-table' and 'svelte-headless-table-alternative'; row+column virtualization (1M rows), Excel-style filters, tree data, pivot, server-side data. v3.0.3 (2026-09-11) is a major: hosted MCP server at tool-name parity, an installable AI coding skill, and a migration codemod handling createColumnHelper columns - i.e. a funnel aimed at TanStack users too. No GitHub release notes for 3.0.x yet; read from packages/grid/CHANGELOG.md. v4.0.0 (2026-09-18): spreadsheet mode + formula engine, Gantt view in @svgrid/enterprise, server-side row model updates; CHANGELOG not yet updated past 3.0.0 - read commits. 2026-09-25: 4.0.0 unpublished; dist-tag latest=3.0.5. 2026-09-28: 3.0.6 release housekeeping; spreadsheet features moved to paid @svgrid/enterprise 3.1.0. 2026-12-02: 3.0.41-3.0.43 core pin-splitter fixes; enterprise 3.1.67-3.1.74 adds records-as-pages + Notion-style block editor, Kanban/gallery cards, comment threads - Airtable/Notion app-builder drift."
         },
         {
-            "_refreshed": "2026-10-03",
-            "last_publish": "2026-09-01",
-            "latest_version": "2.7.3",
+            "_refreshed": "2026-12-13",
+            "last_publish": "2026-12-01",
+            "latest_version": "2.7.7",
             "npm": "@svar-ui/svelte-grid",
             "repo": "svar-widgets/grid",
             "stars": 225,
             "status": "awaiting maintainer decision",
             "surfaced": "2026-09-04",
-            "weekly_downloads": 12055,
+            "weekly_downloads": 46136,
             "why": "highest-traffic untracked Svelte 5 grid; component-first not headless, competes on the prebuilt-UI axis; leads 'best Svelte data grid 2026' listicles"
         },
         {
-            "_refreshed": "2026-10-03",
-            "last_publish": "2026-10-01",
-            "latest_version": "4.3.1",
+            "_refreshed": "2026-12-13",
+            "last_publish": "2026-11-19",
+            "latest_version": "4.3.4",
             "npm": "simple-table-core",
             "stars": 222,
             "status": "awaiting maintainer decision - not folded into competitors",
             "surfaced": "2026-08-30",
-            "weekly_downloads": 4964,
+            "weekly_downloads": 4394,
             "why": "batteries-included Svelte 5 grid (virtualization, pinning, grouping, inline editing, MIT); runs comparison SEO directly at us ('Simple Table vs svelte-headless-table', 'Best Free Svelte Data Grid 2026'). 4.2.8 is patch churn."
         },
         {
-            "_refreshed": "2026-10-03",
-            "last_publish": "2026-09-16",
-            "latest_version": "4.28.0",
+            "_refreshed": "2026-12-13",
+            "last_publish": "2026-12-09",
+            "latest_version": "4.34.0",
             "npm": "@revolist/svelte-datagrid",
             "repo": "revolist/svelte-datagrid",
             "stars": 142,
             "status": "awaiting maintainer decision - low priority",
             "surfaced": "2026-09-04",
-            "weekly_downloads": 5740,
+            "weekly_downloads": 18415,
             "why": "spreadsheet/Excel positioning, a niche we deliberately don't serve. 4.27.10 is patch churn."
         },
         {
-            "_refreshed": "2026-10-03",
+            "_refreshed": "2026-12-13",
             "name": "Svelte DataTables Components (shadcn-svelte registry)",
             "npm": null,
             "status": "awaiting maintainer decision - monitor, not an npm package",

@@ -1,6 +1,6 @@
 ---
 title: Render
-description: Render a Svelte component configured as a render config
+description: Render custom Svelte 5 components, snippets, and reactive getters in table cells and headers with <Render>, createRender, and createSnippetRender.
 sidebar_title: Render
 ---
 
@@ -10,8 +10,8 @@ sidebar_title: Render
   import { getSeoContext } from '@humanspeak/docs-kit'
   const seo = getSeoContext()
   if (seo) {
-      seo.title = 'Render Component - Svelte Headless Table'
-      seo.description = 'Use the Render component to display Svelte components configured as render configs within your table cells, headers, and other customizable table elements'
+      seo.title = '<Render of={...} /> Component — Svelte 5 Headless Table API'
+      seo.description = 'Render custom Svelte 5 components, snippets, and reactive getters in table cells and headers with <Render>, createRender, and createSnippetRender.'
       seo.ogTitle = 'Render Component'
       seo.ogTagline = 'Display Svelte components configured as render configs.'
       seo.ogFeatures = ['Render', 'createRender', 'Custom Cells', 'Headers']
