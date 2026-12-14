@@ -1,6 +1,6 @@
 ---
-title: shadcn-svelte Data Table Tutorial
-description: Build a shadcn-svelte data table in Svelte 5, step by step
+title: shadcn-svelte Data Table with svelte-headless-table
+description: Copy-paste Svelte 5 shadcn-svelte data table setup: data-table.svelte, data-table-checkbox.svelte, sorting, filtering, pagination, and row actions.
 sidebar_title: shadcn-svelte
 ---
 
@@ -8,8 +8,8 @@ sidebar_title: shadcn-svelte
   import { getSeoContext } from '@humanspeak/docs-kit'
   const seo = getSeoContext()
   if (seo) {
-      seo.title = 'shadcn-svelte Data Table Tutorial (Svelte 5)'
-      seo.description = 'Build a shadcn-svelte data table in Svelte 5, step by step: sorting, filtering, pagination, row selection, and column visibility — full code included.'
+      seo.title = 'shadcn-svelte Data Table with svelte-headless-table (Svelte 5)'
+      seo.description = 'Copy-paste Svelte 5 shadcn-svelte data table setup: data-table.svelte, data-table-checkbox.svelte, sorting, filtering, pagination, and row actions.'
       seo.ogTitle = 'shadcn-svelte Data Table'
       seo.ogTagline = 'Combine headless table logic with shadcn-svelte UI.'
       seo.ogFeatures = ['shadcn-svelte', 'Sorting', 'Filtering', 'Pagination']
@@ -17,7 +17,7 @@ sidebar_title: shadcn-svelte
   }
 </script>
 
-# shadcn-svelte Data Table Integration
+# shadcn-svelte Data Table with svelte-headless-table
 
 ## Introduction
 

@@ -38,7 +38,7 @@ export const competitors: Competitor[] = [
                 name: 'Svelte 5 Support',
                 us: true,
                 them: true,
-                note: 'Both packages support Svelte 5 natively. `@tanstack/svelte-table@9.2.4` declares `svelte: ^5.0.0` and uses runes with Svelte-aware atom bindings.'
+                note: 'Both packages support Svelte 5 natively. `@tanstack/svelte-table@9.3.2` declares `svelte: ^5.0.0` and uses runes with Svelte-aware atom bindings.'
             },
             { name: 'TypeScript Support', us: true, them: true },
             {
@@ -370,7 +370,7 @@ export const competitors: Competitor[] = [
                 name: 'Svelte 5 Native',
                 us: true,
                 them: false,
-                note: '`ag-grid-svelte@0.3.0` is an unofficial wrapper declaring `svelte: ^3` and `ag-grid-community: ^28 || ^29 || ^30`; current `ag-grid-community` is v36.2.0. Direct JavaScript mounting remains possible.'
+                note: '`ag-grid-svelte@0.3.0` is an unofficial wrapper declaring `svelte: ^3` and `ag-grid-community: ^28 || ^29 || ^30`; current `ag-grid-community` is v37.0.0. Direct JavaScript mounting remains possible.'
             },
             { name: 'First-Party Svelte Support', us: true, them: false },
             { name: 'TypeScript Support', us: true, them: true },
@@ -422,7 +422,7 @@ export const competitors: Competitor[] = [
             'No managed server-side row model — you wire data fetching yourself'
         ],
         consThem: [
-            'No first-party Svelte integration; the unofficial wrapper targets Svelte 3 and AG Grid v28–30 while the current core is v36',
+            'No first-party Svelte integration; the unofficial wrapper targets Svelte 3 and AG Grid v28–30 while the current core is v37',
             'Pivot, tree data, master/detail, and server-side row model are gated behind the paid Enterprise licence',
             'More package and API surface than conventional tables need',
             'Markup and theming are controlled through AG Grid APIs rather than application-owned table elements'
@@ -478,7 +478,12 @@ export const competitors: Competitor[] = [
             { name: 'Virtual Scroll', us: 'addVirtualScroll plugin', them: true },
             { name: 'Group By', us: 'addGroupBy plugin', them: false },
             { name: 'GitHub Stars', us: 'Smaller community', them: '~22k' },
-            { name: 'Licence', us: 'MIT', them: 'Non-commercial free / Commercial paid' }
+            {
+                name: 'Licence',
+                us: 'MIT',
+                them: 'Commercial paid (non-commercial by application; 45-day trial)',
+                note: 'Handsontable 19.0 removed the free `non-commercial-and-evaluation` licence key; non-commercial projects now apply to sales for a sponsored key, and licence tiers gate plugins and XLSX features.'
+            }
         ],
         prosUs: [
             'First-party Svelte 5 API with rune-backed state and Svelte component renderers',
@@ -499,7 +504,7 @@ export const competitors: Competitor[] = [
         ],
         consThem: [
             'No first-party Svelte integration — mount on a div ref like a vanilla JS widget',
-            'Commercial use requires a paid licence',
+            'Commercial use requires a paid licence; v19 removed the free non-commercial key (now by application only) and gates plugins behind licence tiers',
             'Substantially more UI and API surface than a read-oriented application table needs',
             'Handsontable owns the grid DOM and styling model rather than exposing application-owned table markup'
         ],

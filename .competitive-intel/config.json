@@ -23,7 +23,7 @@
     "github_handle": "jaysin586",
     "non_goals": [
         "Styled/opinionated components (headless by design — no bundled CSS/theme)",
-        "Column/row pinning and built-in virtualization (TanStack covers these; documented patterns instead)",
+        "Column/row pinning (TanStack covers these; documented patterns instead)",
         "A spreadsheet/grid-editing surface (that's ag-grid/handsontable territory)"
     ],
     "page_validation": {
@@ -37,8 +37,10 @@
     },
     "self_features": [
         "Headless — you own 100% of the markup/styling; it manages state, not UI",
-        "Svelte 5 runes-native",
-        "Plugin architecture: sort, column + global filter, pagination, addGroupBy, addExpandedRows + addSubRows, addSelectedRows, addResizedColumns, addColumnOrder, addHiddenColumns",
+        "Svelte 5 runes-native `current.*` view-model API (zero `svelte/store` dependency in v7)",
+        "15 composable plugins: addSortBy, addColumnFilters, addTableFilter (with matchMode), addPagination, addGroupBy, addExpandedRows, addSubRows, addSelectedRows, addResizedColumns, addColumnOrder, addHiddenColumns, addVirtualScroll (integrated virtualization with unbuffered viewport range), addDataExport, addFlatten, addGridLayout",
+        "First-party Render, createRender, and createSnippetRender for Svelte 5 components and snippets",
+        "Bundled AI agent skills and v7 llms.txt documentation manifests",
         "Full TypeScript typing",
         "Accessible data-table primitives",
         "Continuation/maintained successor to the original svelte-headless-table"

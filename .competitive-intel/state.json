@@ -36,9 +36,7 @@
         "@vincjo/datatables": {
             "validated_against_version": "2.8.1",
             "status": "clean",
-            "findings": [
-                "tier-1 clean; 'store-based view model' self-claim gone from main"
-            ]
+            "findings": ["tier-1 clean; 'store-based view model' self-claim gone from main"]
         },
         "ag-grid-community": {
             "validated_against_version": "37.0.0",
@@ -112,10 +110,7 @@
     ],
     "fetched_at": "2026-12-13T06:00:50Z",
     "last_run": "2026-12-13",
-    "non_gaps_by_policy": [
-        "column/row pinning",
-        "spreadsheet/grid editing"
-    ],
+    "non_gaps_by_policy": ["column/row pinning", "spreadsheet/grid editing"],
     "open_gaps": [
         {
             "escalated": "2026-09-07",
@@ -146,6 +141,9 @@
         }
     ],
     "project": "@humanspeak/svelte-headless-table",
+    "queryhippo": {
+        "property_id": "ba9c9f47-3b0f-4b0c-a51b-aced184d2de1"
+    },
     "repo_triage": {
         "since": "2026-12-07",
         "new_external_prs": 0,
@@ -406,8 +404,5 @@
             "surfaced": "2026-09-19",
             "why": "Featured in svelte.dev 'What's new in Svelte: September 2026': 16 data-table components + 11 blocks on TanStack Table v9, installed via shadcn-svelte CLI - makes the shadcn+TanStack path turnkey; counter is our /docs/guides/shadcn-svelte page."
         }
-    ],
-    "queryhippo": {
-        "property_id": "ba9c9f47-3b0f-4b0c-a51b-aced184d2de1"
-    }
+    ]
 }
