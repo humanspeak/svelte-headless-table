@@ -126,13 +126,20 @@ We apply our view model over the structure. Each header row, body row and cell e
 
 That is the whole template: no stores, no `$` prefixes, no wrapper components. `Render` displays each cell's content, whether that is a plain value, a component or a snippet.
 
-<Admonition type="info">See <a href="/docs/api/table-view-model">TableViewModel</a> and <a href="/docs/api/render">Render</a> for everything the view model exposes. Coming from 6.x? See <a href="/docs/guides/migrating-to-v7">Migrating to v7</a>.</Admonition>
+<Admonition type="info">See <a href="/docs/api/table-view-model">TableViewModel</a>, <a href="/docs/api/render">Render</a>, and <a href="/docs/api/create-render">createRender</a> for everything the view model and custom renderers expose. Coming from 6.x? See <a href="/docs/guides/migrating-to-v7">Migrating to v7</a>.</Admonition>
 
 ## Final result
 
 Putting it all together, we have a very simple table.
 
 <Demo />
+
+## Next steps
+
+- Read the [Overview](/docs/getting-started/overview) for architecture and installation options
+- Add sorting, filtering, pagination, and virtual scroll from the [Plugins Overview](/docs/plugins/overview)
+- Follow the [shadcn-svelte Data Table Tutorial](/docs/guides/shadcn-svelte) to style your table with shadcn-svelte components
+- Explore the [Kitchen Sink example](/examples/kitchen-sink) with every plugin composed on one table
 
 
 

@@ -44,7 +44,7 @@ Default `''`.
 Whether hidden columns are included. Default `false`.
 
 ### `serverSide?: boolean`
-If `true`, use server-side filtering by updating the table's <a href="/docs/api/create-table#createtable-data-plugins-table">data</a>.
+If `true`, use server-side filtering by updating the table's <a href="/docs/api/create-table#createtable-data-plugins--table">data</a>.
 
 ## Column Options
 
@@ -76,8 +76,8 @@ Map a cell value to a filterable string. Default serializes value.
 
 ## Interactions
 
-- Hidden columns are excluded from the search by default. Set `includeHiddenColumns: true` to search their values while they are hidden.
-- With `addSubRows`, a parent row is kept when any descendant matches, and only the matching descendants are shown under it.
+- Hidden columns from [addHiddenColumns](/docs/plugins/add-hidden-columns) are excluded from the search by default. Set `includeHiddenColumns: true` to search their values while they are hidden.
+- With [addSubRows](/docs/plugins/add-sub-rows), a parent row is kept when any descendant matches, and only the matching descendants are shown under it.
 
 ## Plugin State
 

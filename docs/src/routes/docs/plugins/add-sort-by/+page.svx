@@ -61,7 +61,7 @@ _Defaults to `['asc', 'desc', undefined]`_.
 
 ### `serverSide?: boolean`
 
-If `true`, the sort plugin will have no effect on the rows of the table. Instead, you can control sorting by updating the table's [data](/docs/api/create-table#createtable-data-plugins-table). The plugin's state can be used as variables in your data-fetching query to get sorted data from the server directly.
+If `true`, the sort plugin will have no effect on the rows of the table. Instead, you can control sorting by updating the table's [data](/docs/api/create-table#createtable-data-plugins--table). The plugin's state can be used as variables in your data-fetching query to get sorted data from the server directly.
 
 _Defaults to `false`_.
 
@@ -105,8 +105,8 @@ Inverts the sort order of the column.
 
 ## Interactions
 
-- With `addSubRows`, sub-rows are sorted within their parent; parents are ordered among themselves and children among their siblings.
-- Sorting runs before `addPagination` and `addVirtualScroll`, so a sort always reorders the whole data set, not just the visible page.
+- With [addSubRows](/docs/plugins/add-sub-rows), sub-rows are sorted within their parent; parents are ordered among themselves and children among their siblings.
+- Sorting runs before [addPagination](/docs/plugins/add-pagination) and [addVirtualScroll](/docs/plugins/add-virtual-scroll), so a sort always reorders the whole data set, not just the visible page.
 
 ## Plugin State
 

@@ -671,7 +671,8 @@ export function createPaymentTable(data: () => Payment[]) {
 
 ## Additional Resources
 
-- [API Reference](/docs/api/create-table)
-- [Plugin Documentation](/docs/plugins/overview)
+- [API Reference: createTable](/docs/api/create-table) and [createRender](/docs/api/create-render)
+- [Plugin Overview](/docs/plugins/overview) — including [addPagination](/docs/plugins/add-pagination), [addSortBy](/docs/plugins/add-sort-by), [addTableFilter](/docs/plugins/add-table-filter), [addHiddenColumns](/docs/plugins/add-hidden-columns), and [addSelectedRows](/docs/plugins/add-selected-rows)
 - [Quick Start Guide](/docs/getting-started/quick-start)
+- [Kitchen Sink Live Example](/examples/kitchen-sink)
 - [shadcn-svelte Documentation](https://www.shadcn-svelte.com/)

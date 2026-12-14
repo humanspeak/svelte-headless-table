@@ -270,7 +270,7 @@
                 <div class="cta-row">
                     <a class="pri" href="/docs/getting-started/overview">get started ↗</a>
                     <a href="/docs/api/create-table">api reference</a>
-                    <a href="/examples">examples</a>
+                    <a href="/examples">live table examples</a>
                     <a href="/examples/kitchen-sink">kitchen sink</a>
                     <MotionButton
                         class="inst"
@@ -467,7 +467,7 @@
                     </a>
                     <a
                         class="ai-cell"
-                        href="/docs/api-create-table.md"
+                        href="/docs/api/create-table.md"
                         target="_blank"
                         rel="noopener"
                     >

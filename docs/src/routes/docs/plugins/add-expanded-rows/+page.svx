@@ -22,7 +22,7 @@ sidebar_title: addExpandedRows
 
 # addExpandedRows
 
-`addExpandedRows` expands and collapses sub-rows of rows. Sub-rows are defined by plugins such as <a href="./add-sub-rows">`addSubRows`</a> or <a href="./add-group-by">`addGroupBy`</a>.
+`addExpandedRows` expands and collapses sub-rows of rows. Sub-rows are defined by plugins such as <a href="/docs/plugins/add-sub-rows">`addSubRows`</a> or <a href="/docs/plugins/add-group-by">`addGroupBy`</a>.
 
 ## Options
 
@@ -68,8 +68,8 @@ const columns = table.createColumns([
 
 ## Interactions
 
-- Filters (`addColumnFilters`, `addTableFilter`) keep a sub-row when it or one of its descendants matches. Registering the filter plugin before `expand` filters the tree first; either order yields the same visible rows.
-- With `addPagination`, expanded children count toward the page size, so expanding a row can push later rows onto the next page.
+- Filters ([addColumnFilters](/docs/plugins/add-column-filters), [addTableFilter](/docs/plugins/add-table-filter)) keep a sub-row when it or one of its descendants matches. Registering the filter plugin before `expand` filters the tree first; either order yields the same visible rows.
+- With [addPagination](/docs/plugins/add-pagination), expanded children count toward the page size, so expanding a row can push later rows onto the next page.
 
 ## Plugin State
 
@@ -118,4 +118,12 @@ The state holds nothing of its own (it reads `expandedIds`), so it is safe to ca
 ### Simple grouping by column
 
 <SimpleGroupByDemo />
+
+## See also
+
+- [addSubRows](/docs/plugins/add-sub-rows) — define hierarchical tree sub-rows
+- [addGroupBy](/docs/plugins/add-group-by) — aggregate rows into expandable groups
+- [addFlatten](/docs/plugins/add-flatten) — surface sub-rows to the top level without expansion controls
+- [createRender](/docs/api/create-render) — build custom expand/collapse indicator components
+- [Kitchen Sink example](/examples/kitchen-sink) — expandable grouped and nested rows in action
 

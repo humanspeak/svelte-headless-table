@@ -44,13 +44,13 @@ The attributes and plugin props of the `<tr>` element as plain reactive values. 
 
 ### `cells: BodyCell[]`
 
-An array of <a href="./body-cell">`BodyCell`</a>s to iterate over and apply onto `<td>` elements.
+An array of <a href="/docs/api/body-cell">`BodyCell`</a>s to iterate over and apply onto `<td>` elements.
 
 `cells` only includes the cells of <strong>visible columns</strong>.
 
 ### `cellForId: Record<string, BodyCell>`
 
-A record of column ids to <a href="./body-cell">`BodyCell`</a>s.
+A record of column ids to <a href="/docs/api/body-cell">`BodyCell`</a>s.
 
 `cellForId` also includes hidden cells and is useful when you need to reference to a specific cell.
 
@@ -97,7 +97,7 @@ Returns `true` if the body row is an instance of `DisplayBodyRow`.
 
 The original `id` of the data item from the data source.
 
-This can be configured during <a href="./create-view-model#options-rowdataid-item-index-string">`createViewModel`</a>.
+This can be configured during <a href="/docs/api/create-view-model#optionsrowdataid-item-index--string">`createViewModel`</a>.
 
 ### `original: Item`
 

@@ -40,7 +40,7 @@ import {
  * and the rest of the site picks it up automatically.
  */
 export const headerNav: { label: string; href: string }[] = [
-    { label: 'docs', href: '/docs' },
+    { label: 'docs', href: '/docs/getting-started/overview' },
     { label: 'examples', href: '/examples' },
     { label: 'compare', href: '/compare' }
 ]

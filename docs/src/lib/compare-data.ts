@@ -520,6 +520,23 @@ export const competitors: Competitor[] = [
     }
 ]
 
+/**
+ * Per-competitor example deep link surfaced in `ComparisonPageV2`'s masthead,
+ * pairing each comparison with the live demo that best shows where
+ * `@humanspeak/svelte-headless-table` differentiates itself.
+ */
+export const exampleLinks: Record<string, { href: string; label: string }> = {
+    'vs-tanstack-table': { href: '/examples/kitchen-sink', label: 'kitchen sink example' },
+    'vs-vincjo-datatables': { href: '/examples/kitchen-sink', label: 'kitchen sink example' },
+    'vs-svelte-table': { href: '/examples/kitchen-sink', label: 'kitchen sink example' },
+    'vs-flowbite-svelte-datatable': {
+        href: '/examples/kitchen-sink',
+        label: 'kitchen sink example'
+    },
+    'vs-ag-grid': { href: '/examples/virtual-scroll', label: 'virtual scroll example' },
+    'vs-handsontable': { href: '/examples/editable-table', label: 'editable table example' }
+}
+
 export function getCompetitor(slug: string): Competitor | undefined {
     return competitors.find((c) => c.slug === slug)
 }

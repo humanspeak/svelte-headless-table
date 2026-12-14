@@ -36,7 +36,7 @@ const table = createTable(data, {
 
 ### `serverSide?: boolean`
 
-If `true`, filtering will not change `vm.current.rows`. Control filtering by updating the table's <a href="/docs/api/create-table#createtable-data-plugins-table">data</a> and use plugin state to drive your fetch.
+If `true`, filtering will not change `vm.current.rows`. Control filtering by updating the table's <a href="/docs/api/create-table#createtable-data-plugins--table">data</a> and use plugin state to drive your fetch.
 
 _Defaults to `false`_.
 
@@ -113,8 +113,8 @@ Initial filter value, applied when the view model is created.
 
 ## Interactions
 
-- Filters on hidden columns still apply. `addHiddenColumns` removes the cell from `row.cells`, not from the row's filter data, so a column-filter value keeps narrowing the rows while the column is hidden.
-- With `addExpandedRows`, a sub-row is kept if it matches the filter itself or has a matching descendant (the default `matchMode`; use `'self'` to drop non-matching parents). Register `colFilter` before `expand` so filtering happens before the tree is flattened; either order produces the same visible rows for a plain tree, but filtering first is cheaper.
+- Filters on hidden columns still apply. [addHiddenColumns](/docs/plugins/add-hidden-columns) removes the cell from `row.cells`, not from the row's filter data, so a column-filter value keeps narrowing the rows while the column is hidden.
+- With [addExpandedRows](/docs/plugins/add-expanded-rows), a sub-row is kept if it matches the filter itself or has a matching descendant (the default `matchMode`; use `'self'` to drop non-matching parents). Register `colFilter` before `expand` so filtering happens before the tree is flattened; either order produces the same visible rows for a plain tree, but filtering first is cheaper.
 
 ## Plugin State
 

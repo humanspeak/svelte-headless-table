@@ -143,3 +143,9 @@ Your `svelte` version is below `5.30.0`. Upgrade Svelte (step 1) before installi
 ### Both packages installed at once
 
 Nothing breaks at runtime, but two copies of the table types will confuse TypeScript. Remove the original: `npm uninstall svelte-headless-table`.
+
+## See also
+
+- [Overview](/docs/getting-started/overview) — installation and core concepts for `@humanspeak/svelte-headless-table`
+- [Migrating to v7](/docs/guides/migrating-to-v7) — move from 6.x stores to the runes-native v7 API
+- [Library comparisons](/compare) — see how `@humanspeak/svelte-headless-table` compares to other Svelte table libraries, including [TanStack Table](/compare/vs-tanstack-table)

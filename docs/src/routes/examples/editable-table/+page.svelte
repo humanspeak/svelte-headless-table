@@ -39,7 +39,7 @@
             tag: 'EDIT',
             title: { prefix: 'inline ', accent: 'edit', end: '.' },
             description:
-                'Cells render through a custom `EditableCell` component that swaps a `<span>` for an `<input>` on click. Press Enter (or the ✓ button) to commit the new value into the writable data store; Escape (or ✗) reverts.',
+                'Cells render through a custom `EditableCell` component wired via [`createRender`](/docs/api/create-render) and [`<Render>`](/docs/api/render) that swaps a `<span>` for an `<input>` on click. Press Enter (or the ✓ button) to commit the new value into the table data; Escape (or ✗) reverts.',
             snippet: defaultSection,
             codeSnippet: defaultCode,
             notes: defaultNotes,
@@ -57,22 +57,28 @@
         <li>
             <Pencil />
             <span>
-                The cell renderer is an ordinary Svelte component handed to <code>createRender</code
-                > — it owns its own focus state and writes back via a callback prop.
+                The cell renderer is an ordinary Svelte component handed to <a
+                    href="/docs/api/create-render"><code>createRender</code></a
+                >
+                inside <a href="/docs/api/create-columns"><code>createColumns</code></a> — it owns its
+                own focus state and writes back via a callback prop.
             </span>
         </li>
         <li>
             <Workflow />
             <span>
-                Edits flow into the same writable store the table reads from; the table re-renders
-                automatically through the reactive data subscription.
+                Edits update the reactive data passed to <a href="/docs/api/create-table"
+                    ><code>createTable</code></a
+                >; the <a href="/docs/api/table-view-model">view model</a> re-renders automatically.
             </span>
         </li>
         <li>
             <Keyboard />
             <span>
                 <code>Enter</code> commits and exits, <code>Escape</code> reverts. Add your own
-                keyboard navigation by wiring <code>HTMLInputElement</code> events inside the cell renderer.
+                keyboard navigation by wiring <code>HTMLInputElement</code> events inside the cell
+                renderer — see <a href="/docs/api/render"><code>Render</code> docs</a> for component and
+                snippet patterns.
             </span>
         </li>
     </ul>
