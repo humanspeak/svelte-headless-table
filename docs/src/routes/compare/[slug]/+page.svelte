@@ -11,7 +11,6 @@
     competitor={data.competitor}
     {others}
     {ours}
-    getStartedHref="/docs/getting-started/overview"
     examplesHref={example?.href}
     examplesLabel={example?.label}
 />

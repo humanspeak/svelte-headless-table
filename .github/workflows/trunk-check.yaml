@@ -34,4 +34,4 @@ jobs:
               run: pnpm install --frozen-lockfile --config.engine-strict=false
 
             - name: Trunk Code Quality
-              uses: trunk-io/trunk-action@v1 # zizmor: ignore[unpinned-uses]
+              uses: trunk-io/trunk-action@v2.0.0 # zizmor: ignore[unpinned-uses]
