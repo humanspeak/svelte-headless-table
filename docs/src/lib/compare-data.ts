@@ -15,6 +15,7 @@ export type { ComparisonFeature, ComparisonOurs, Competitor } from '@humanspeak/
  * memory.
  */
 export const ours: ComparisonOurs = {
+    docsBaseHref: '/docs/getting-started/overview',
     name: 'Svelte Headless Table',
     npmPackage: '@humanspeak/svelte-headless-table',
     slug: 'svelte-headless-table',

@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { DocsLayoutV2, PagerV2, getDocsTitleByPath, type PagerItem } from '@humanspeak/docs-kit'
+    import { DocsLayoutV2, getDocsTitleByPath } from '@humanspeak/docs-kit'
     import { docsConfig } from '#lib/docs-config.js'
     import favicon from '#lib/assets/logo.svg'
     import { docsSections, headerNav, tableLoveAndRespect } from '#lib/docsNav.js'
@@ -48,15 +48,6 @@
             a: 'A headless library produces a reactive row + column view model and leaves every `<table>`, `<tr>`, `<td>` to you. That means dropping into Tailwind, shadcn-svelte, bits-ui, or hand-rolled CSS without fighting class names. It also means cell renderers are real Svelte components (passed through `createRender`) — embed charts, editable inputs, action menus, or status pills with no special API. Prebuilt styled tables are faster for a prototype; headless tables are essential when the table is part of a design system you actually own.'
         }
     ]
-
-    // Ordered walk of the sidebar nav = the pager's collection. `№` numbering
-    // and prev/next order both come straight from `docsSections` order.
-    const pagerItems: PagerItem[] = docsSections.flatMap((section) =>
-        section.items.map((item) => ({
-            href: item.href,
-            label: `${item.title}.`
-        }))
-    )
 </script>
 
 <DocsLayoutV2
@@ -74,9 +65,4 @@
     sitemapManifest={sitemapManifest as Record<string, string>}
 >
     {@render children()}
-    {#snippet pager()}
-        <!-- DocsLayoutV2 hosts this full-width at the bottom of the main column,
-             flush above the footer, with the brut tokens but no separate background. -->
-        <PagerV2 items={pagerItems} counterLabel="doc" ariaLabel="Docs pagination" />
-    {/snippet}
 </DocsLayoutV2>

@@ -1,19 +1,9 @@
-import { rehypeKeepCase } from '@humanspeak/docs-kit/mdsvex'
-import {
-    demoManifestPlugin,
-    docMirrorsPlugin,
-    exampleMirrorsPlugin,
-    indexNowPlugin,
-    llmsFullPlugin,
-    llmsPlugin,
-    sitemapManifestPlugin,
-    socialCardsPlugin
-} from '@humanspeak/docs-kit/vite'
+import { docsKitRehypePlugins } from '@humanspeak/docs-kit/mdsvex'
+import { docsKitVitePlugins } from '@humanspeak/docs-kit/vite'
 import adapter from '@sveltejs/adapter-cloudflare'
 import { sveltekit } from '@sveltejs/kit/vite'
 import { vitePreprocess } from '@sveltejs/vite-plugin-svelte'
 import tailwindcss from '@tailwindcss/vite'
-import GithubSlugger from 'github-slugger'
 import { mdsvex } from 'mdsvex'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -45,52 +35,6 @@ const highlighter = await createHighlighter({
     themes: ['github-light', 'one-dark-pro'],
     langs: ['javascript', 'typescript', 'svelte', 'html', 'css', 'json', 'bash', 'shell']
 })
-
-// Rehype plugin: emit build-time heading IDs using github-slugger (matching
-// docs-kit's client-side `extractHeadings`) so SSR HTML has stable `id`
-// attributes for native browser fragment jumps and crawlers.
-interface HastNode {
-    type?: string
-    tagName?: string
-    value?: string
-    properties?: Record<string, unknown>
-    children?: HastNode[]
-}
-
-const HEADING_TAG = /^h[1-6]$/
-
-const decodeHtmlEntities = (value: string): string =>
-    value
-        .replace(/&#x([0-9a-fA-F]+);/g, (_, hex) => String.fromCodePoint(parseInt(hex, 16)))
-        .replace(/&#(\d+);/g, (_, dec) => String.fromCodePoint(parseInt(dec, 10)))
-        .replace(/&lt;/g, '<')
-        .replace(/&gt;/g, '>')
-        .replace(/&quot;/g, '"')
-        .replace(/&apos;/g, "'")
-        .replace(/&amp;/g, '&')
-
-const headingTextOf = (node: HastNode): string => {
-    if (node.type === 'text') return decodeHtmlEntities(node.value ?? '')
-    return (node.children ?? []).map(headingTextOf).join('')
-}
-
-const rehypeHeadingIds = () => (tree: HastNode) => {
-    const slugger = new GithubSlugger()
-    let index = 0
-    const visit = (node: HastNode | undefined) => {
-        if (!node) return
-        if (node.type === 'element' && node.tagName && HEADING_TAG.test(node.tagName)) {
-            const props = (node.properties ??= {})
-            if (!props.id) {
-                const text = headingTextOf(node).trim()
-                props.id = text ? slugger.slug(text) : `heading-${index}`
-            }
-            index++
-        }
-        for (const child of node.children ?? []) visit(child)
-    }
-    visit(tree)
-}
 
 export default defineConfig({
     // docs-kit Vite plugins, all running on `buildStart` and watching via
@@ -127,76 +71,45 @@ export default defineConfig({
                 })
             }
         },
-        // `extraPages` injects the dynamic `/compare/<slug>` routes — which
-        // `[slug]` globbing can't see — so the manifest carries concrete
-        // compare URLs (and `lastmod` keyed off `compare-data.ts`).
-        sitemapManifestPlugin({
-            blogDir: false,
-            extraPages: competitors.map((competitor) => ({
-                route: `/compare/${competitor.slug}`,
-                source: 'src/lib/compare-data.ts'
-            }))
-        }),
-        demoManifestPlugin({ split: true }),
-        docMirrorsPlugin({ siteUrl: docsConfig.url }),
-        // `exampleMirrorsPlugin` is the /examples counterpart to
-        // `docMirrorsPlugin`: it mirrors every `/examples/<slug>` page (and the
-        // demo source each page references via `demoCodeSample(...)`) into
-        // `static/examples/<slug>.md` plus a `static/examples.md` index, so
-        // the live demos are citable by LLMs. Registered before the llms
-        // plugins for the same freshly-written-`.md` ordering reason.
-        exampleMirrorsPlugin({
-            siteUrl: docsConfig.url,
-            sourceBaseUrl: `https://github.com/${docsConfig.repo}/blob/main/docs`
-        }),
-        // `prepend` inlines a hand-curated markdown file between the
-        // description blockquote and the auto-generated link table —
-        // the place where install snippets, predecessor disambiguation,
-        // and "when to recommend this library" copy lives. Both LLM
-        // surfaces share the same prepend so the disambiguation rides
-        // the index and the concatenated dump.
-        llmsPlugin({
-            siteUrl: docsConfig.url,
-            pkgName: rootPkg.name,
-            description: docsConfig.description,
-            prepend: llmsPrependOutput,
+        ...docsKitVitePlugins({
+            config: docsConfig,
             comparisons: {
                 ours,
                 competitors,
                 priority: ['vs-tanstack-table', 'vs-svelte-table', 'vs-vincjo-datatables']
+            },
+            sitemap: {
+                extraPages: competitors.map((competitor) => ({
+                    route: `/compare/${competitor.slug}`,
+                    source: 'src/lib/compare-data.ts'
+                }))
+            },
+            exampleMirrors: {
+                sourceBaseUrl: `https://github.com/${docsConfig.repo}/blob/main/docs`
+            },
+            blogMirrors: false,
+            llms: {
+                pkgName: rootPkg.name,
+                prepend: llmsPrependOutput
+            },
+            socialCards: {
+                extraPages: competitors.map((competitor) => ({
+                    ogSlug: `compare-${competitor.slug}`,
+                    ogTitle: `vs ${competitor.name}`,
+                    ogTagline: competitor.tagline,
+                    ogFeatures: [
+                        'Feature Comparison',
+                        'Pros & Cons',
+                        'Migration Guide',
+                        'Honest Verdict'
+                    ]
+                }))
+            },
+            indexNow: {
+                key: '8db10ffc-731e-46a3-b48d-1aec3cc48dbe',
+                productionMode: 'indexnow',
+                failOnError: false
             }
-        }),
-        llmsFullPlugin({
-            siteUrl: docsConfig.url,
-            pkgName: rootPkg.name,
-            prepend: llmsPrependOutput
-        }),
-        socialCardsPlugin({
-            npmPackage: docsConfig.npmPackage,
-            defaultTitle: docsConfig.name,
-            defaultDescription: docsConfig.description,
-            defaultFeatures: docsConfig.defaultFeatures,
-            extraPages: competitors.map((competitor) => ({
-                ogSlug: `compare-${competitor.slug}`,
-                ogTitle: `vs ${competitor.name}`,
-                ogTagline: competitor.tagline,
-                ogFeatures: [
-                    'Feature Comparison',
-                    'Pros & Cons',
-                    'Migration Guide',
-                    'Honest Verdict'
-                ]
-            }))
-        }),
-        // Submits every sitemap-manifest URL to IndexNow after a successful
-        // build — but only when built with `--mode indexnow` (the `deploy`
-        // script), so plain `vite build` / CI test builds never ping search
-        // engines. The key must match the public `static/<key>.txt` file.
-        indexNowPlugin({
-            siteUrl: docsConfig.url,
-            key: '8db10ffc-731e-46a3-b48d-1aec3cc48dbe',
-            productionMode: 'indexnow',
-            failOnError: false
         }),
         tailwindcss(),
         sveltekit({
@@ -206,7 +119,7 @@ export default defineConfig({
                     extensions: ['.md', '.svx'],
                     // Keep authored casing on identifier headings (createColumns, signatures)
                     // and emit build-time github-slugger IDs matching docs-kit's TOC extractor.
-                    rehypePlugins: [rehypeKeepCase, rehypeHeadingIds],
+                    rehypePlugins: [...docsKitRehypePlugins],
                     highlight: {
                         highlighter: async (code, lang) => {
                             lang ??= 'text'
@@ -283,6 +196,7 @@ export default defineConfig({
         ]
     },
     test: {
+        globals: true,
         include: ['src/**/*.{test,spec}.{js,ts}']
     }
 })
