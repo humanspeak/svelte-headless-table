@@ -21,7 +21,7 @@ sidebar_title: shadcn-svelte
 
 ## Introduction
 
-Build powerful data tables by combining **svelte-headless-table** with shadcn-svelte UI components. Unlike pre-built component libraries, this approach gives you full ownership of your table code—you can customize every aspect to fit your needs.
+Use **shadcn-svelte** for the table markup and **Svelte Headless Table** for sorting, filters and pagination. Start with the [table model](/docs/api/create-table), then wire the controls to the model. For larger datasets, see [virtual scrolling](/examples/virtual-scroll).
 
 This guide walks you through building a fully-featured data table with:
 - Server-side data fetching

@@ -4,7 +4,7 @@
     import { docsConfig } from '#lib/docs-config.js'
     import favicon from '#lib/assets/logo.svg'
     import githubStats from '#lib/github-stats.json'
-    import { headerNav } from '#lib/docsNav.js'
+    import { docsSections, headerNav } from '#lib/docsNav.js'
     import VirtualScrollSample from '#lib/components/home/VirtualScrollSample.svelte'
     import '@fontsource-variable/inter/index.css'
     import '@fontsource-variable/jetbrains-mono/index.css'
@@ -15,27 +15,28 @@
 
     // Live package stats come from the npm registry via +page.server.ts —
     // so `pnpm publish` updates the masthead/footer without a docs redeploy.
+    const dependencyCount = $derived(String(packageStats.dependencyCount ?? '—'))
     const PKG_NAME = $derived(packageStats.name)
     const PKG_VERSION = $derived(packageStats.version)
-    const TARBALL_KB = $derived(
+    const TARBALL_KIB = $derived(
         packageStats.tarballBytes !== null
             ? Math.round(packageStats.tarballBytes / 102.4) / 10
             : null
     )
 
-    // Plugin count is stable enough to hardcode — bump when a new plugin
-    // ships under `@humanspeak/svelte-headless-table/plugins`.
-    const PLUGIN_COUNT = 15
-    const STARS = githubStats?.stars ?? 200
+    const PLUGIN_COUNT = docsSections
+        .flatMap((section) => section.items)
+        .filter((item) => item.href.startsWith('/docs/plugins/add-')).length
+    const STARS = githubStats?.stars ?? '—'
 
     const breadcrumbContext = getBreadcrumbContext()
     if (breadcrumbContext) breadcrumbContext.breadcrumbs = []
 
     const seoContext = getSeoContext()
     if (seoContext) {
-        seoContext.title = 'Svelte 5 Headless Table & Data Table — svelte-headless-table'
+        seoContext.title = 'Svelte Headless Table for Svelte 5 | Data Table Examples'
         seoContext.description =
-            'Maintained Svelte 5 successor to svelte-headless-table (0.17/0.18). Sorting, filtering, pagination, grouping, and virtual scroll plugins — TypeScript, MIT.'
+            'Build a Svelte 5 data table with sorting, filtering and pagination. Try editable rows and virtual scrolling, or follow the shadcn-svelte setup guide.'
         seoContext.ogTitle = 'Svelte Headless Table'
         seoContext.ogTagline = 'Headless tables for Svelte 5.'
         seoContext.ogFeatures = ['Svelte 5 Runes', 'Headless', 'Plugin Composition', 'TypeScript']
@@ -54,11 +55,11 @@
         { k: 'plugins', v: String(PLUGIN_COUNT), n: 'composable, plug-and-play', ac: true },
         {
             k: 'tarball',
-            v: TARBALL_KB !== null ? String(TARBALL_KB) : '—',
-            sup: TARBALL_KB !== null ? 'kB' : undefined,
+            v: TARBALL_KIB !== null ? String(TARBALL_KIB) : '—',
+            sup: TARBALL_KIB !== null ? 'KiB' : undefined,
             n: 'packed (npm gz)'
         },
-        { k: 'runtime deps', v: '4', n: 'all humanspeak first-party' },
+        { k: 'runtime deps', v: dependencyCount, n: 'direct npm dependencies' },
         { k: 'licence', v: 'MIT', n: 'on GitHub' },
         { k: 'types', v: '100', sup: '%', n: 'TypeScript end-to-end', ac: true },
         { k: 'stars', v: String(STARS), n: 'GitHub' }
@@ -235,9 +236,9 @@
                 <div><span class="k">version</span> · <span class="v">{PKG_VERSION}</span></div>
                 <div>
                     <span class="k">tarball</span> ·
-                    <span class="v">{TARBALL_KB !== null ? `${TARBALL_KB} kB gz` : '—'}</span>
+                    <span class="v">{TARBALL_KIB !== null ? `${TARBALL_KIB} KiB gz` : '—'}</span>
                 </div>
-                <div><span class="k">deps</span> · <span class="v">4</span></div>
+                <div><span class="k">deps</span> · <span class="v">{dependencyCount}</span></div>
                 <div><span class="k">licence</span> · <span class="v">MIT</span></div>
                 <hr />
                 <div>
@@ -451,7 +452,7 @@
                             Compact map. Project blurb, doc URLs, link to the full reference. Drop
                             into any agent for ground-truth lookup before fetching individual pages.
                         </p>
-                        <div class="ai-cell-foot">~4 kB · open ↗</div>
+                        <div class="ai-cell-foot">Open documentation index ↗</div>
                     </a>
                     <a class="ai-cell" href="/llms-full.txt" target="_blank" rel="noopener">
                         <div class="ai-cell-k">02 · full</div>
@@ -463,7 +464,7 @@
                             renderer pattern — concatenated from the per-page mirrors. Optimised for
                             "paste the whole library into one context window" prompts.
                         </p>
-                        <div class="ai-cell-foot">~120 kB · open ↗</div>
+                        <div class="ai-cell-foot">Open full documentation ↗</div>
                     </a>
                     <a
                         class="ai-cell"
@@ -480,7 +481,7 @@
                             fenced code preserved. The citation surface ChatGPT, Perplexity, and
                             Claude prefer over rendered HTML.
                         </p>
-                        <div class="ai-cell-foot">35 docs · open ↗</div>
+                        <div class="ai-cell-foot">Open Markdown mirror ↗</div>
                     </a>
                 </div>
                 <div class="ai-prompt">
