@@ -4,7 +4,7 @@
     import { docsConfig } from '#lib/docs-config.js'
     import favicon from '#lib/assets/logo.svg'
     import githubStats from '#lib/github-stats.json'
-    import { headerNav } from '#lib/docsNav.js'
+    import { docsSections, headerNav } from '#lib/docsNav.js'
     import VirtualScrollSample from '#lib/components/home/VirtualScrollSample.svelte'
     import '@fontsource-variable/inter/index.css'
     import '@fontsource-variable/jetbrains-mono/index.css'
@@ -15,18 +15,19 @@
 
     // Live package stats come from the npm registry via +page.server.ts —
     // so `pnpm publish` updates the masthead/footer without a docs redeploy.
+    const dependencyCount = $derived(String(packageStats.dependencyCount ?? '—'))
     const PKG_NAME = $derived(packageStats.name)
     const PKG_VERSION = $derived(packageStats.version)
-    const TARBALL_KB = $derived(
+    const TARBALL_KIB = $derived(
         packageStats.tarballBytes !== null
             ? Math.round(packageStats.tarballBytes / 102.4) / 10
             : null
     )
 
-    // Plugin count is stable enough to hardcode — bump when a new plugin
-    // ships under `@humanspeak/svelte-headless-table/plugins`.
-    const PLUGIN_COUNT = 15
-    const STARS = githubStats?.stars ?? 200
+    const PLUGIN_COUNT = docsSections
+        .flatMap((section) => section.items)
+        .filter((item) => item.href.startsWith('/docs/plugins/add-')).length
+    const STARS = githubStats?.stars ?? '—'
 
     const breadcrumbContext = getBreadcrumbContext()
     if (breadcrumbContext) breadcrumbContext.breadcrumbs = []
@@ -54,11 +55,11 @@
         { k: 'plugins', v: String(PLUGIN_COUNT), n: 'composable, plug-and-play', ac: true },
         {
             k: 'tarball',
-            v: TARBALL_KB !== null ? String(TARBALL_KB) : '—',
-            sup: TARBALL_KB !== null ? 'kB' : undefined,
+            v: TARBALL_KIB !== null ? String(TARBALL_KIB) : '—',
+            sup: TARBALL_KIB !== null ? 'KiB' : undefined,
             n: 'packed (npm gz)'
         },
-        { k: 'runtime deps', v: '4', n: 'all humanspeak first-party' },
+        { k: 'runtime deps', v: dependencyCount, n: 'direct npm dependencies' },
         { k: 'licence', v: 'MIT', n: 'on GitHub' },
         { k: 'types', v: '100', sup: '%', n: 'TypeScript end-to-end', ac: true },
         { k: 'stars', v: String(STARS), n: 'GitHub' }
@@ -235,9 +236,9 @@
                 <div><span class="k">version</span> · <span class="v">{PKG_VERSION}</span></div>
                 <div>
                     <span class="k">tarball</span> ·
-                    <span class="v">{TARBALL_KB !== null ? `${TARBALL_KB} kB gz` : '—'}</span>
+                    <span class="v">{TARBALL_KIB !== null ? `${TARBALL_KIB} KiB gz` : '—'}</span>
                 </div>
-                <div><span class="k">deps</span> · <span class="v">4</span></div>
+                <div><span class="k">deps</span> · <span class="v">{dependencyCount}</span></div>
                 <div><span class="k">licence</span> · <span class="v">MIT</span></div>
                 <hr />
                 <div>
