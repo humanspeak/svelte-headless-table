@@ -34,9 +34,9 @@
 
     const seoContext = getSeoContext()
     if (seoContext) {
-        seoContext.title = 'Svelte 5 Headless Table & Data Table — svelte-headless-table'
+        seoContext.title = 'Svelte Headless Table for Svelte 5 | Data Table Examples'
         seoContext.description =
-            'Maintained Svelte 5 successor to svelte-headless-table (0.17/0.18). Sorting, filtering, pagination, grouping, and virtual scroll plugins — TypeScript, MIT.'
+            'Build a Svelte 5 data table with sorting, filtering and pagination. Try editable rows and virtual scrolling, or follow the shadcn-svelte setup guide.'
         seoContext.ogTitle = 'Svelte Headless Table'
         seoContext.ogTagline = 'Headless tables for Svelte 5.'
         seoContext.ogFeatures = ['Svelte 5 Runes', 'Headless', 'Plugin Composition', 'TypeScript']
@@ -452,7 +452,7 @@
                             Compact map. Project blurb, doc URLs, link to the full reference. Drop
                             into any agent for ground-truth lookup before fetching individual pages.
                         </p>
-                        <div class="ai-cell-foot">~4 kB · open ↗</div>
+                        <div class="ai-cell-foot">Open documentation index ↗</div>
                     </a>
                     <a class="ai-cell" href="/llms-full.txt" target="_blank" rel="noopener">
                         <div class="ai-cell-k">02 · full</div>
@@ -464,7 +464,7 @@
                             renderer pattern — concatenated from the per-page mirrors. Optimised for
                             "paste the whole library into one context window" prompts.
                         </p>
-                        <div class="ai-cell-foot">~120 kB · open ↗</div>
+                        <div class="ai-cell-foot">Open full documentation ↗</div>
                     </a>
                     <a
                         class="ai-cell"
@@ -481,7 +481,7 @@
                             fenced code preserved. The citation surface ChatGPT, Perplexity, and
                             Claude prefer over rendered HTML.
                         </p>
-                        <div class="ai-cell-foot">35 docs · open ↗</div>
+                        <div class="ai-cell-foot">Open Markdown mirror ↗</div>
                     </a>
                 </div>
                 <div class="ai-prompt">
